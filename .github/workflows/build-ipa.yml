@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build-ios:
     name: Build iOS Unsigned IPA
-    runs-on: macos-latest
+    runs-on: macos-15
 
     steps:
       - name: Checkout do código
