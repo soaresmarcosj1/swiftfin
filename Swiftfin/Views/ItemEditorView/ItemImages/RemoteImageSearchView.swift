@@ -37,7 +37,12 @@ struct RemoteImageSearchView: View {
     }
 
     private var posterType: PosterDisplayType {
-        imageType.posterDisplayType(for: viewModel.item.type)
+        if imageType == .mobileBackdrop {
+            let sourceType = remoteImageInfoViewModel.remoteImageLibrary.environment.sourceTypeOverride ?? .backdrop
+            return sourceType.posterDisplayType(for: viewModel.item.type)
+        }
+
+        return imageType.posterDisplayType(for: viewModel.item.type)
     }
 
     init(viewModel: ItemImageViewModel, imageType: ImageType) {
@@ -138,7 +143,8 @@ extension RemoteImageSearchView {
                 router.route(
                     to: .remoteImageDetail(
                         viewModel: itemImageViewModel,
-                        remoteImageInfo: image
+                        remoteImageInfo: image,
+                        targetImageType: viewModel.library.imageType
                     ),
                     in: namespace
                 )
@@ -176,6 +182,31 @@ extension RemoteImageSearchView {
         @ContentBuilder
         var body: some View {
             Group {
+                if remoteImagesViewModel.library.imageType == .mobileBackdrop {
+                    Picker(
+                        selection: Binding(
+                            get: { remoteImagesViewModel.environment.sourceTypeOverride ?? .backdrop },
+                            set: { remoteImagesViewModel.environment.sourceTypeOverride = $0 }
+                        )
+                    ) {
+                        Text(ImageType.backdrop.displayTitle)
+                            .tag(ImageType.backdrop)
+
+                        Text(ImageType.primary.displayTitle)
+                            .tag(ImageType.primary)
+                    } label: {
+                        // swiftlint:disable:next hard_coded_display_string
+                        Text("Origem")
+                    }
+                    .pickerStyle(.menu)
+
+                    Toggle(
+                        // swiftlint:disable:next hard_coded_display_string
+                        "Apenas sem título (sem idioma)",
+                        isOn: $remoteImagesViewModel.environment.textlessOnly
+                    )
+                }
+
                 Toggle(
                     L10n.allLanguages,
                     isOn: $remoteImagesViewModel.environment.includeAllLanguages

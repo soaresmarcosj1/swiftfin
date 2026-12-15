@@ -22,10 +22,36 @@ extension CustomizeSettingsView {
         private var maxNextUp
         @Default(.Customization.Home.resumeNextUp)
         private var resumeNextUp
+        @Default(.Customization.Home.showHeroSlider)
+        private var showHeroSlider
+        @Default(.Customization.Home.heroSliderSource)
+        private var heroSliderSource
+        @Default(.Customization.Home.heroSliderCollectionName)
+        private var heroSliderCollectionName
 
         @ContentBuilder
         var body: some View {
             Section(L10n.home) {
+                #if !os(tvOS)
+                // swiftlint:disable:next hard_coded_display_string
+                Toggle("Carrossel inicial (4:5)", isOn: $showHeroSlider)
+
+                if showHeroSlider {
+                    // swiftlint:disable:next hard_coded_display_string
+                    Picker("Origem do carrossel", selection: $heroSliderSource) {
+                        ForEach(HomeHeroSliderSource.allCases, id: \.self) { source in
+                            Text(source.displayTitle)
+                                .tag(source)
+                        }
+                    }
+
+                    if heroSliderSource == .collection {
+                        // swiftlint:disable:next hard_coded_display_string
+                        TextField("Nome da coleção (ex: Destaques)", text: $heroSliderCollectionName)
+                    }
+                }
+                #endif
+
                 Toggle(L10n.recentlyAdded, isOn: $showRecentlyAdded)
                 Toggle(L10n.recentlyPlayed, isOn: $showRecentlyPlayed)
                 Toggle(L10n.nextUpRewatch, isOn: $resumeNextUp)

@@ -62,4 +62,18 @@ extension BaseItemDto {
             blurHash: blurHashes?[tag] ?? blurHashes?.values.first
         )
     }
+
+    func mobileBackdropImageSource(
+        environment: some WithImageSourceOptions
+    ) -> ImageSource? {
+        imageSource(.mobileBackdrop, itemID: id, environment: environment)
+            ?? imageSource(.backdrop, itemID: id, environment: environment)
+            ?? imageSource(.backdrop, itemID: parentBackdropItemID, tag: parentBackdropImageTags?.first, environment: environment)
+    }
+
+    var hasMobileOrStandardBackdrop: Bool {
+        imageTags?[ImageType.mobileBackdrop.rawValue]?.isNotEmpty == true
+            || backdropImageTags?.isNotEmpty == true
+            || parentBackdropImageTags?.isNotEmpty == true
+    }
 }

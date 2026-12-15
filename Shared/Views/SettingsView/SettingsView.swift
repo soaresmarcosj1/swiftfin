@@ -18,9 +18,6 @@ struct SettingsView: View {
     private var appearance: AppAppearance
     #endif
 
-    @Default
-    private var accentColor: Color
-
     @AppTheme
     private var theme
 
@@ -35,7 +32,6 @@ struct SettingsView: View {
         #if os(iOS)
         _appearance = Default(.userAppearance(userID: userID))
         #endif
-        _accentColor = Default(.userAccentColor(userID: userID))
     }
 
     // MARK: - Body
@@ -130,8 +126,6 @@ struct SettingsView: View {
             #if os(iOS)
             Picker(L10n.appearance, selection: $appearance)
             #endif
-
-            ColorPicker(L10n.accentColor, selection: $accentColor, supportsOpacity: false)
 
             ChevronButton(L10n.advanced) {
                 router.route(to: .customizeSettingsView)

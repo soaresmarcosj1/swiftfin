@@ -17,7 +17,19 @@ struct RemoteImageDetailView: View {
     @Router
     private var router
 
+    @State
+    private var cropImage: UIImage?
+    @State
+    private var isDownloadingForCrop = false
+    @State
+    private var downloadError: Error?
+
     let remoteImageInfo: RemoteImageInfo
+    var targetImageType: ImageType? = nil
+
+    private var requiresMobileCrop: Bool {
+        targetImageType == .mobileBackdrop
+    }
 
     @ContentBuilder
     var body: some View {
@@ -83,30 +95,58 @@ struct RemoteImageDetailView: View {
         .toolbarTitleDisplayMode(.inline)
         .navigationTitle(L10n.image)
         .topBarTrailing {
-            if viewModel.background.is(.updating) {
+            if viewModel.background.is(.updating) || isDownloadingForCrop {
                 ProgressView()
             }
 
             let saveAction: () -> Void = {
-                viewModel.saveRemoteImage(remoteImageInfo)
+                if requiresMobileCrop {
+                    downloadForCrop()
+                } else {
+                    viewModel.saveRemoteImage(remoteImageInfo)
+                }
             }
 
             Group {
                 if #available(iOS 26, *) {
-                    Button(L10n.save, role: .confirm, action: saveAction)
+                    Button(requiresMobileCrop ? "Recortar (4:5)" : L10n.save, role: .confirm, action: saveAction)
                 } else {
-                    Button(L10n.save, action: saveAction)
+                    Button(requiresMobileCrop ? "Recortar (4:5)" : L10n.save, action: saveAction)
                         .backport
                         .buttonStyle(.glassProminent)
                         .controlSize(.small)
                 }
             }
-            .disabled(viewModel.background.is(.updating))
+            .disabled(viewModel.background.is(.updating) || isDownloadingForCrop)
+        }
+        .sheet(
+            isPresented: Binding(
+                get: { cropImage != nil },
+                set: { if !$0 { cropImage = nil } }
+            )
+        ) {
+            if let image = cropImage {
+                NavigationStack {
+                    PhotoCropView(
+                        isSaving: viewModel.background.is(.updating),
+                        image: image,
+                        cropShape: .rect,
+                        presetRatio: .alwaysUsingOnePresetFixedRatio(ratio: 4.0 / 5.0),
+                        onSave: { croppedImage in
+                            viewModel.uploadImage(image: croppedImage, type: .mobileBackdrop)
+                        },
+                        onCancel: {
+                            cropImage = nil
+                        }
+                    )
+                }
+            }
         }
         .onReceive(viewModel.events) { event in
             switch event {
             case .updated:
                 UIDevice.feedback(.success)
+                cropImage = nil
                 router.dismiss()
 
             case .deleted:
@@ -114,5 +154,31 @@ struct RemoteImageDetailView: View {
             }
         }
         .errorMessage($viewModel.error)
+        .errorMessage($downloadError)
+    }
+
+    private func downloadForCrop() {
+        guard let url = remoteImageInfo.url?.url else { return }
+
+        isDownloadingForCrop = true
+
+        Task {
+            do {
+                let (data, _) = try await URLSession.shared.data(from: url)
+                guard let uiImage = UIImage(data: data) else {
+                    throw ErrorMessage("Não foi possível carregar a imagem para recorte.")
+                }
+
+                await MainActor.run {
+                    isDownloadingForCrop = false
+                    cropImage = uiImage
+                }
+            } catch {
+                await MainActor.run {
+                    isDownloadingForCrop = false
+                    downloadError = error
+                }
+            }
+        }
     }
 }

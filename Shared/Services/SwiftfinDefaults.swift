@@ -104,7 +104,11 @@ extension Defaults.Keys {
     enum Customization {
 
         static var itemViewType: Key<ItemViewType> {
+            #if os(iOS)
+            UserKey("mediaItemViewType", default: .appleTV)
+            #else
             UserKey("mediaItemViewType", default: .enhanced)
+            #endif
         }
 
         static var itemBarActionButtons: Key<[ItemActionButton]> {
@@ -229,6 +233,18 @@ extension Defaults.Keys {
 
             static var showRecentlyPlayed: Key<Bool> {
                 UserKey("showRecentlyPlayed", default: false)
+            }
+
+            static var showHeroSlider: Key<Bool> {
+                UserKey("homeShowHeroSlider", default: true)
+            }
+
+            static var heroSliderSource: Key<HomeHeroSliderSource> {
+                UserKey("homeHeroSliderSource", default: .recentlyAdded)
+            }
+
+            static var heroSliderCollectionName: Key<String> {
+                UserKey("homeHeroSliderCollectionName", default: "")
             }
         }
 

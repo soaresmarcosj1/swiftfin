@@ -23,6 +23,8 @@ struct ItemImagesView: View {
     private var router
 
     @State
+    private var fileCropImage: UIImage?
+    @State
     private var isFilePickerPresented = false
     @State
     private var isPhotoPickerPresented = false
@@ -79,16 +81,56 @@ struct ItemImagesView: View {
             switch $0 {
             case let .success(urls):
                 if let url = urls.first {
-                    viewModel.uploadFile(file: url, type: selectedType)
+                    if selectedType == .mobileBackdrop {
+                        let hasAccess = url.startAccessingSecurityScopedResource()
+                        defer {
+                            if hasAccess {
+                                url.stopAccessingSecurityScopedResource()
+                            }
+                        }
+                        if let data = try? Data(contentsOf: url), let image = UIImage(data: data) {
+                            fileCropImage = image
+                        } else {
+                            viewModel.uploadFile(file: url, type: selectedType)
+                        }
+                    } else {
+                        viewModel.uploadFile(file: url, type: selectedType)
+                    }
                 }
 
             case let .failure(fileError):
                 uploadError = fileError
             }
         }
+        .sheet(
+            isPresented: Binding(
+                get: { fileCropImage != nil },
+                set: { if !$0 { fileCropImage = nil } }
+            )
+        ) {
+            if let image = fileCropImage {
+                NavigationStack {
+                    PhotoCropView(
+                        isSaving: viewModel.background.is(.updating),
+                        image: image,
+                        cropShape: .rect,
+                        presetRatio: .alwaysUsingOnePresetFixedRatio(ratio: 4.0 / 5.0),
+                        onSave: { croppedImage in
+                            viewModel.uploadImage(image: croppedImage, type: .mobileBackdrop)
+                        },
+                        onCancel: {
+                            fileCropImage = nil
+                        }
+                    )
+                }
+            }
+        }
         .photoPicker(
             isPresented: $isPhotoPickerPresented,
-            isSaving: viewModel.background.is(.updating)
+            isSaving: viewModel.background.is(.updating),
+            presetRatio: selectedType == .mobileBackdrop
+                ? .alwaysUsingOnePresetFixedRatio(ratio: 4.0 / 5.0)
+                : .canUseMultiplePresetFixedRatio(defaultRatio: 0)
         ) {
             viewModel.uploadImage(image: $0, type: selectedType)
         }
@@ -99,6 +141,7 @@ struct ItemImagesView: View {
             case .updated:
                 UIDevice.feedback(.success)
                 isPhotoPickerPresented = false
+                fileCropImage = nil
             }
         }
         .errorMessage($uploadError)

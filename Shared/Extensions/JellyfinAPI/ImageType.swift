@@ -11,6 +11,8 @@ import JellyfinAPI
 
 extension ImageType: Displayable {
 
+    static let mobileBackdrop: ImageType = .boxRear
+
     var displayTitle: String {
         switch self {
         case .primary:
@@ -36,7 +38,8 @@ extension ImageType: Displayable {
         case .chapter:
             L10n.chapter
         case .boxRear:
-            L10n.boxRear
+            // swiftlint:disable:next hard_coded_display_string
+            "Background Mobile"
         case .profile:
             L10n.profile
         }
@@ -67,7 +70,8 @@ extension ImageType: Displayable {
         case .chapter:
             L10n.chapterImageDescription
         case .boxRear:
-            L10n.boxRearImageDescription
+            // swiftlint:disable:next hard_coded_display_string
+            "Imagem vertical (4:5) exibida no carrossel inicial e nos detalhes de mídia no celular. Quando não configurada, usa o Background padrão."
         case .profile:
             L10n.profileImageDescription
         }
@@ -87,6 +91,9 @@ extension ImageType: Displayable {
 
         case .disc:
             .square
+
+        case .boxRear:
+            .portrait
 
         default:
             .landscape

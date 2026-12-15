@@ -206,7 +206,8 @@ extension NavigationRoute {
 
     static func remoteImageDetail(
         viewModel: ItemImageViewModel,
-        remoteImageInfo: RemoteImageInfo
+        remoteImageInfo: RemoteImageInfo,
+        targetImageType: ImageType? = nil
     ) -> NavigationRoute {
         NavigationRoute(
             id: "remoteImageDetail",
@@ -214,7 +215,8 @@ extension NavigationRoute {
         ) {
             RemoteImageDetailView(
                 viewModel: viewModel,
-                remoteImageInfo: remoteImageInfo
+                remoteImageInfo: remoteImageInfo,
+                targetImageType: targetImageType
             )
         }
     }

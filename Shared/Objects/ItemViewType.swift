@@ -8,11 +8,15 @@
 
 enum ItemViewType: String, CaseIterable, Displayable, Storable {
 
+    case appleTV
     case enhanced
     case simple
 
     var displayTitle: String {
         switch self {
+        case .appleTV:
+            // swiftlint:disable:next hard_coded_display_string
+            "Apple TV (4:5)"
         case .enhanced:
             L10n.enhanced
         case .simple:

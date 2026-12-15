@@ -12,6 +12,7 @@ enum AspectRatios: Identifiable, Displayable, CaseIterable {
     case oneToOne
     case twoToThree
     case threeToTwo
+    case fourToFive
     case fourToThree
     case sixteenToNine
     case twentyFourToSeven
@@ -43,6 +44,8 @@ enum AspectRatios: Identifiable, Displayable, CaseIterable {
             2
         case .threeToTwo:
             3
+        case .fourToFive:
+            4
         case .fourToThree:
             4
         case .sixteenToNine:
@@ -62,6 +65,8 @@ enum AspectRatios: Identifiable, Displayable, CaseIterable {
             3
         case .threeToTwo:
             2
+        case .fourToFive:
+            5
         case .fourToThree:
             3
         case .sixteenToNine:

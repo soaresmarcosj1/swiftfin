@@ -1,0 +1,71 @@
+name: Build Swiftfin iOS (.ipa)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ios:
+    name: Build iOS Unsigned IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Mostrar versão do Xcode
+        run: xcodebuild -version
+
+      - name: Cache de pacotes Swift (SPM)
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/SourcePackages/checkouts
+            build/SourcePackages/repositories
+            build/SourcePackages/artifacts
+            build/SourcePackages/workspace-state.json
+          key: spm-ios-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Swiftfin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: |
+            spm-ios-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Compilar Swiftfin (iOS) sem assinatura
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Swiftfin.xcodeproj \
+            -scheme "Swiftfin" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -clonedSourcePackagesDirPath build/SourcePackages \
+            -derivedDataPath build/DerivedData \
+            -skipMacroValidation \
+            -skipPackagePluginValidation \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Empacotar em .ipa
+        run: |
+          set -euo pipefail
+          mkdir -p build/ipa/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/Swiftfin.app build/ipa/Payload/
+          cd build/ipa
+          zip -r -y Swiftfin-unsigned.ipa Payload
+
+      - name: Disponibilizar .ipa para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Swiftfin-iOS-unsigned
+          path: build/ipa/Swiftfin-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

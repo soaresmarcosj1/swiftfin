@@ -59,6 +59,10 @@ struct DefaultContentGroupProvider: ContentGroupProvider {
 
         cinematicSelectionContentGroup
         #else
+        if Defaults[.Customization.Home.showHeroSlider] {
+            MobileHeroSliderContentGroup()
+        }
+
         PosterGroup(
             library: ResumeItemsLibrary(mediaTypes: [.video]),
             posterDisplayType: .landscape,

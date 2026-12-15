@@ -65,6 +65,20 @@ struct ItemView: View {
 
     private var isEnhanced: Bool {
         switch itemViewType {
+        case .appleTV:
+            guard provider.item.hasMobileOrStandardBackdrop else {
+                return false
+            }
+
+            if usesCompactEnhancedHeader {
+                return provider.item.type == .movie
+                    || provider.item.type == .series
+                    || provider.item.type == .program
+                    || provider.item.type == .liveTvProgram
+            }
+
+            return provider.item.type != .person && provider.item.type != .season
+
         case .enhanced:
             guard provider.item.backdropImageTags?.isNotEmpty == true else {
                 return false
@@ -87,7 +101,11 @@ struct ItemView: View {
     private var contentGroups: [any ContentGroup] {
         let header: any ContentGroup = switch (isEnhanced, isEnhanced ? usesCompactEnhancedHeader : isCompact) {
         case (true, true):
-            CompactEnhancedHeaderContentGroup(provider: provider)
+            if itemViewType == .appleTV {
+                CompactAppleTVHeaderContentGroup(provider: provider)
+            } else {
+                CompactEnhancedHeaderContentGroup(provider: provider)
+            }
         case (true, false):
             RegularEnhancedHeaderContentGroup(provider: provider)
         case (false, true):
