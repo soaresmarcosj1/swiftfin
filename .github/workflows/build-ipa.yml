@@ -15,17 +15,17 @@ concurrency:
 jobs:
   build-ios:
     name: Build iOS Unsigned IPA
-    runs-on: macos-15
+    runs-on: macos-latest
 
     steps:
       - name: Checkout do código
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Mostrar versão do Xcode
         run: xcodebuild -version
 
       - name: Cache de pacotes Swift (SPM)
-        uses: actions/cache@v5
+        uses: actions/cache@v4
         with:
           path: |
             build/SourcePackages/checkouts
@@ -63,7 +63,7 @@ jobs:
           zip -r -y Swiftfin-unsigned.ipa Payload
 
       - name: Disponibilizar .ipa para download
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: Swiftfin-iOS-unsigned
           path: build/ipa/Swiftfin-unsigned.ipa
