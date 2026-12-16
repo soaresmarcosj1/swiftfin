@@ -21,8 +21,14 @@ jobs:
       - name: Checkout do código
         uses: actions/checkout@v4
 
-      - name: Mostrar versão do Xcode
-        run: xcodebuild -version
+      - name: Selecionar Xcode mais recente disponível
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)
+          if [ -n "$LATEST_XCODE" ]; then
+            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          fi
+          xcodebuild -version
 
       - name: Cache de pacotes Swift (SPM)
         uses: actions/cache@v4
@@ -35,6 +41,19 @@ jobs:
           key: spm-ios-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Swiftfin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
           restore-keys: |
             spm-ios-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Resolver dependências SPM e ajustar MediaAccessibilityKit para Xcode 26
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Swiftfin.xcodeproj \
+            -scheme "Swiftfin" \
+            -clonedSourcePackagesDirPath build/SourcePackages \
+            -resolvePackageDependencies
+          PKG="build/SourcePackages/checkouts/MediaAccessibilityKit/Package.swift"
+          if [ -f "$PKG" ]; then
+            sed -i '' 's/swift-tools-version:[[:space:]]*6\.[0-9]*/swift-tools-version: 5.10/' "$PKG"
+          fi
 
       - name: Compilar Swiftfin (iOS) sem assinatura
         run: |
