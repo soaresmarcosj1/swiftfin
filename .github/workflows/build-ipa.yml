@@ -42,7 +42,7 @@ jobs:
           restore-keys: |
             spm-ios-${{ runner.os }}-${{ runner.arch }}-
 
-      - name: Resolver dependências SPM e ajustar MediaAccessibilityKit para Xcode 26
+      - name: Resolver dependências SPM e ajustar pacotes para Xcode 26
         run: |
           set -euo pipefail
           xcodebuild \
@@ -53,6 +53,10 @@ jobs:
           PKG="build/SourcePackages/checkouts/MediaAccessibilityKit/Package.swift"
           if [ -f "$PKG" ]; then
             sed -i '' 's/\.v6/.v5/g' "$PKG"
+          fi
+          SOCKET="build/SourcePackages/checkouts/jellyfin-sdk-swift/Sources/JellyfinSocket/JellyfinSocket.swift"
+          if [ -f "$SOCKET" ]; then
+            sed -i '' 's/var lastError: any Error?/var lastError: (any Error)?/' "$SOCKET"
           fi
 
       - name: Compilar Swiftfin (iOS) sem assinatura
