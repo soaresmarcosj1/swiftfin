@@ -52,7 +52,7 @@ jobs:
             -resolvePackageDependencies
           PKG="build/SourcePackages/checkouts/MediaAccessibilityKit/Package.swift"
           if [ -f "$PKG" ]; then
-            sed -i '' 's/swift-tools-version:[[:space:]]*6\.[0-9]*/swift-tools-version: 5.10/' "$PKG"
+            sed -i '' 's/\.v6/.v5/g' "$PKG"
           fi
 
       - name: Compilar Swiftfin (iOS) sem assinatura
