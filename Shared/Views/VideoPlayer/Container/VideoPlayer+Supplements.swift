@@ -24,7 +24,7 @@ extension VideoPlayer.UIContainerViewController {
         private var focusedElement: String?
 
         #if os(iOS)
-        @ContentBuilder
+        @ViewBuilder
         private func closeButton(size: CGFloat) -> some View {
             Button {
                 viewState.selectedSupplementID = nil
@@ -53,7 +53,7 @@ extension VideoPlayer.UIContainerViewController {
                 }?.id
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func supplementContainer(for supplement: some VideoPlayerSupplement) -> some View {
             AlternateLayoutView(alignment: .topLeading) {
                 Color.clear
@@ -72,7 +72,7 @@ extension VideoPlayer.UIContainerViewController {
             #endif
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var tabButtons: some View {
             AlternateLayoutView {
                 // swiftlint:disable:next hard_coded_display_string
@@ -132,7 +132,7 @@ extension VideoPlayer.UIContainerViewController {
             .foregroundStyle(.white)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ZStack {
                 #if os(iOS)

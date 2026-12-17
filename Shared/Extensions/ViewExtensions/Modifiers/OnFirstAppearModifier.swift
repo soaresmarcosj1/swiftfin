@@ -15,7 +15,7 @@ struct OnFirstAppearModifier: ViewModifier {
 
     let action: () -> Void
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .onAppear {

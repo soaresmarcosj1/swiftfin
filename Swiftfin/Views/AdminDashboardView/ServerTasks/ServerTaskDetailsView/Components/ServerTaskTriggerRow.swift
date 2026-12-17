@@ -61,7 +61,7 @@ extension ServerTaskDetailsView {
             return L10n.unknown
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var contentView: some View {
             HStack {
                 VStack(alignment: .leading) {
@@ -90,7 +90,7 @@ extension ServerTaskDetailsView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             contentView
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {

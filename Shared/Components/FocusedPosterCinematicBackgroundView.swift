@@ -18,7 +18,7 @@ struct FocusedPosterCinematicBackgroundView: View {
     @FocusedValue(\.focusedPoster)
     private var focusedPoster
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if isCinematicBackgroundEnabled {
             FadeContentTransitionView(

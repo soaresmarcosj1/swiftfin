@@ -32,7 +32,7 @@ extension ItemView {
                 provider.item.preferredPosterDisplayType == .portrait ? .landscape : provider.item.preferredPosterDisplayType
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var content: some View {
                 PosterImage(
                     item: provider.item,
@@ -57,7 +57,7 @@ extension ItemView {
                 }
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var peopleContent: some View {
                 HStack(alignment: .bottom, spacing: 12) {
                     PosterImage(
@@ -78,7 +78,7 @@ extension ItemView {
                 .frame(maxWidth: 300)
             }
 
-            @ContentBuilder
+            @ViewBuilder
             var body: some View {
                 VStack(spacing: 10) {
                     switch provider.item.type {

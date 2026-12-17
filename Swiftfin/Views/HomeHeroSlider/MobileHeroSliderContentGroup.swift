@@ -155,7 +155,7 @@ struct MobileHeroSliderContentGroup: ContentGroup {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func metadataLine(for item: BaseItemDto) -> some View {
             HStack(spacing: 6) {
                 if let typeLabel = itemTypeLabel(for: item) {
@@ -195,7 +195,7 @@ struct MobileHeroSliderContentGroup: ContentGroup {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func slideView(for item: BaseItemDto, width: CGFloat) -> some View {
             let height = width * 1.25 // 4:5 aspect ratio
             let isFavorite = item.id.flatMap { favoriteStates[$0] } ?? (item.userData?.isFavorite ?? false)
@@ -310,7 +310,7 @@ struct MobileHeroSliderContentGroup: ContentGroup {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             if !items.isEmpty {
                 let width = UIScreen.main.bounds.width

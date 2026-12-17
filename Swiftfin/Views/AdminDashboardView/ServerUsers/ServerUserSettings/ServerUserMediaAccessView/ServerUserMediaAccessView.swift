@@ -30,7 +30,7 @@ struct ServerUserMediaAccessView: View {
         self.tempPolicy = policy
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         contentView
             .toolbarTitleDisplayMode(.inline)
@@ -78,7 +78,7 @@ struct ServerUserMediaAccessView: View {
             .errorMessage($viewModel.error)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var contentView: some View {
         List {
             accessView
@@ -86,7 +86,7 @@ struct ServerUserMediaAccessView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var accessView: some View {
         Section(L10n.access) {
             Toggle(
@@ -109,7 +109,7 @@ struct ServerUserMediaAccessView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var deletionView: some View {
         Section(L10n.deletion) {
             Toggle(

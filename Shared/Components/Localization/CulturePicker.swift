@@ -44,7 +44,7 @@ struct CulturePicker: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var picker: some View {
         let _selection = {
             if isUsingTwoLetterISO {
@@ -67,7 +67,7 @@ struct CulturePicker: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Group {
             #if os(tvOS)

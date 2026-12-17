@@ -39,7 +39,7 @@ struct ItemSubtitlesView: View {
         self._viewModel = State(initialValue: .init(item: item))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {
@@ -152,7 +152,7 @@ struct ItemSubtitlesView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             ListTitleSection(

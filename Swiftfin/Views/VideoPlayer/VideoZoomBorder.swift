@@ -12,7 +12,7 @@ struct VideoZoomBorder: View {
 
     let isVisible: Bool
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         NotchReader { measurement in
             RoundedRectangle(cornerRadius: measurement?.displayCornerRadius ?? 0, style: .continuous)

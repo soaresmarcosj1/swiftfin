@@ -71,7 +71,7 @@ struct SliderContainer<Value: BinaryFloatingPoint>: View {
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         SliderContainerBody(configuration: .init(
             isEditing: containerState.isEditing,

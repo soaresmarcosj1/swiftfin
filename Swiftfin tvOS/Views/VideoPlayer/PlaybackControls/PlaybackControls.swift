@@ -38,7 +38,7 @@ extension VideoPlayer {
         @Toaster
         var toaster: ToastProxy
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             @Bindable
             var viewState = viewState

@@ -119,7 +119,7 @@ struct SliderInteractionModifier<Value: BinaryFloatingPoint>: ViewModifier {
             }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .overlay {

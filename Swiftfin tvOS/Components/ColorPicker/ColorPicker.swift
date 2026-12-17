@@ -23,7 +23,7 @@ struct ColorPicker: View {
         self.supportsOpacity = supportsOpacity
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ChevronButton {
             isPresented = true

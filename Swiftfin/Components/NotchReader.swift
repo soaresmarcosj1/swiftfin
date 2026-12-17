@@ -31,10 +31,10 @@ struct NotchReader<Content: View>: View {
     @State
     private var measurement: NotchMeasurement?
 
-    @ContentBuilder
+    @ViewBuilder
     let content: (NotchMeasurement?) -> Content
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         content(measurement)
             .overlay {

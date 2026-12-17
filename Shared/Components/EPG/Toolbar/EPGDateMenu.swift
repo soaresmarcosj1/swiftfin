@@ -21,7 +21,7 @@ struct EPGDateMenu: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Menu(L10n.date, systemImage: "calendar") {
             Picker(L10n.date, selection: selection) {

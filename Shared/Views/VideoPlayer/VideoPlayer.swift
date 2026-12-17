@@ -24,7 +24,7 @@ struct VideoPlayer: View {
     let mediaSession: MediaSession
 
     #if os(iOS)
-    @ContentBuilder
+    @ViewBuilder
     private var remotePlaybackBody: some View {
         VStack(spacing: 16) {
             Image(systemName: "tv")
@@ -45,7 +45,7 @@ struct VideoPlayer: View {
     }
     #endif
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Container(
             viewState: viewState,

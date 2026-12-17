@@ -16,7 +16,7 @@ struct NavigationBarCloseButtonModifier: ViewModifier {
     let disabled: Bool
     let action: () -> Void
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content.toolbar {
             ToolbarItemGroup(placement: .topBarLeading) {

@@ -19,7 +19,7 @@ struct ChevronButton<Label: View>: View {
     private let isExternal: Bool
     private let label: Label
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Button(action: action) {
             HStack {
@@ -45,7 +45,7 @@ extension ChevronButton {
     init(
         external: Bool = false,
         action: @escaping () -> Void,
-        @ContentBuilder label: () -> Label
+        @ViewBuilder label: () -> Label
     ) {
         self.action = action
         self.isExternal = external
@@ -110,7 +110,7 @@ extension ChevronButton {
         _ title: String,
         external: Bool = false,
         action: @escaping () -> Void,
-        @ContentBuilder content: @escaping () -> Value
+        @ViewBuilder content: @escaping () -> Value
     ) where Label == ChevronButtonValueContent<Text, Value> {
         self.init(
             external: external,
@@ -204,14 +204,14 @@ struct ChevronButtonValueContent<Label: View, Value: View>: View {
     private let value: Value
 
     init(
-        @ContentBuilder label: @escaping () -> Label,
-        @ContentBuilder value: @escaping () -> Value
+        @ViewBuilder label: @escaping () -> Label,
+        @ViewBuilder value: @escaping () -> Value
     ) {
         self.label = label()
         self.value = value()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         HStack {
             label
@@ -229,11 +229,11 @@ struct ChevronButtonLabelContent<Label: View>: View {
 
     private let label: Label
 
-    init(@ContentBuilder label: @escaping () -> Label) {
+    init(@ViewBuilder label: @escaping () -> Label) {
         self.label = label()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         label
             .labelStyle(BoldIconLabelStyle())
@@ -242,7 +242,7 @@ struct ChevronButtonLabelContent<Label: View>: View {
 
 private struct BoldIconLabelStyle: LabelStyle {
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         Label {
             configuration.title

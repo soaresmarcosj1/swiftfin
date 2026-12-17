@@ -15,7 +15,7 @@ struct BottomEdgeGradientModifier: ViewModifier {
 
     let bottomColor: Color
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .trackingSize($contentSize)

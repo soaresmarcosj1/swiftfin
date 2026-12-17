@@ -10,7 +10,7 @@ import SwiftUI
 
 struct RowDivider: View {
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Color.secondarySystemFill
             .frame(height: 1)

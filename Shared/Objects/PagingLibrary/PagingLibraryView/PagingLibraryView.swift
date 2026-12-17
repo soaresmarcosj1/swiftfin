@@ -104,7 +104,7 @@ struct PagingLibraryView<Library: PagingLibrary>: View where Library.Element: Li
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var elementsView: some View {
         GeometryReader { geometry in
             CollectionVGrid(
@@ -168,7 +168,7 @@ struct PagingLibraryView<Library: PagingLibrary>: View where Library.Element: Li
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var menuContent: some View {
         if isLibraryStyleSectionVisible {
             LibraryStyleSection(
@@ -189,7 +189,7 @@ struct PagingLibraryView<Library: PagingLibrary>: View where Library.Element: Li
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var libraryContent: some View {
         viewModel.library.makeLibraryBody(viewModel: viewModel) {
             ZStack {
@@ -227,7 +227,7 @@ struct PagingLibraryView<Library: PagingLibrary>: View where Library.Element: Li
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Group {
             #if os(tvOS)

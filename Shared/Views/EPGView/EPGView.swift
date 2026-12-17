@@ -20,7 +20,7 @@ struct EPGView: View {
     @State
     private var viewModel = EPGViewModel()
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         VStack(spacing: 0) {
             if viewLayout.isLarge {
@@ -37,7 +37,7 @@ struct EPGView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         EPGLoadableView(viewModel: viewModel) {
             contentView

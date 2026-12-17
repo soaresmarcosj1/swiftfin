@@ -597,7 +597,7 @@ extension AVMediaPlayer: AVPictureInPictureControllerDelegate {
 
 extension AVMediaPlayer: VideoMediaPlayer {
 
-    @ContentBuilder
+    @ViewBuilder
     func videoPlayerBody(layout: VideoPlayer.VideoLayout) -> some View {
         AVVideoPlayerView(player: self, layout: layout)
     }

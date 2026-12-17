@@ -35,7 +35,7 @@ struct GestureSettingsView: View {
     @Default(.VideoPlayer.Gesture.verticalPanRightAction)
     private var verticalPanRightAction
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form {
             Section {

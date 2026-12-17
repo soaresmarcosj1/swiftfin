@@ -17,7 +17,7 @@ struct PluginRepositoriesView: View {
     @Router
     private var router
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             ListTitleSection(
@@ -70,7 +70,7 @@ struct PluginRepositoriesView: View {
         .disabled(viewModel.background.is(.updating) || viewModel.background.is(.refreshing))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {

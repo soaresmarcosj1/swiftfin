@@ -18,7 +18,7 @@ struct AssertionFailureView: View {
         assertionFailure(message)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         EmptyView()
     }

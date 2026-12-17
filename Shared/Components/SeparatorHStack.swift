@@ -19,7 +19,7 @@ struct SeparatorHStack<Content: View, Separator: View>: View {
     private var content: Content
     private var separator: Separator
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         _VariadicView.Tree(
             SeparatorHStackLayout(
@@ -34,7 +34,7 @@ struct SeparatorHStack<Content: View, Separator: View>: View {
 extension SeparatorHStack where Separator == RowDivider {
 
     init(
-        @ContentBuilder content: @escaping () -> Content
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self.init(
             content: content(),
@@ -46,8 +46,8 @@ extension SeparatorHStack where Separator == RowDivider {
 extension SeparatorHStack {
 
     init(
-        @ContentBuilder separator: @escaping () -> Separator,
-        @ContentBuilder content: @escaping () -> Content
+        @ViewBuilder separator: @escaping () -> Separator,
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self.init(
             content: content(),
@@ -62,7 +62,7 @@ extension SeparatorHStack {
 
         var separator: Separator
 
-        @ContentBuilder
+        @ViewBuilder
         func body(children: _VariadicView.Children) -> some View {
             let last = children.last?.id
 
@@ -77,8 +77,8 @@ extension SeparatorHStack {
             }
         }
 
-        @ContentBuilder
-        private func localHStack(@ContentBuilder content: @escaping () -> some View) -> some View {
+        @ViewBuilder
+        private func localHStack(@ViewBuilder content: @escaping () -> some View) -> some View {
             HStack(spacing: 0) {
                 content()
             }

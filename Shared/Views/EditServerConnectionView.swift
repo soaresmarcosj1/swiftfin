@@ -108,7 +108,7 @@ struct EditServerConnectionView: View {
     }
 
     #if os(iOS)
-    @ContentBuilder
+    @ViewBuilder
     private var locationPermissionWarning: some View {
         if draft.interface == .wifi,
            locationPermissionStatus != .authorized,
@@ -175,7 +175,7 @@ struct EditServerConnectionView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form(systemImage: "network") {
             Section {

@@ -27,7 +27,7 @@ struct ActiveSessionsView: View {
     @StoredValue(.User.libraryStyle(id: "active-sessions"))
     private var libraryStyle: LibraryStyle
 
-    @ContentBuilder
+    @ViewBuilder
     private var activeWithinFilterButton: some View {
         Picker(selection: $viewModel.environment.activeWithinSeconds) {
             Label(
@@ -73,7 +73,7 @@ struct ActiveSessionsView: View {
         .pickerStyle(.menu)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var showInactiveSessionsButton: some View {
         Picker(selection: $viewModel.environment.showSessionType) {
             ForEach(ActiveSessionFilter.allCases, id: \.self) { filter in
@@ -91,7 +91,7 @@ struct ActiveSessionsView: View {
         .pickerStyle(.menu)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         if viewModel.sessions.isEmpty {
             ContentUnavailableView(
@@ -129,7 +129,7 @@ struct ActiveSessionsView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {

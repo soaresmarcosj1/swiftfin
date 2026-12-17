@@ -18,7 +18,7 @@ extension ServerUserPermissionsView {
 
         // MARK: - Body
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             FailedLoginsView
             MaxSessionsView
@@ -26,7 +26,7 @@ extension ServerUserPermissionsView {
 
         // MARK: - Failed Login Selection View
 
-        @ContentBuilder
+        @ViewBuilder
         private var FailedLoginsView: some View {
             Section(
                 L10n.sessions,
@@ -70,7 +70,7 @@ extension ServerUserPermissionsView {
 
         // MARK: - Failed Login Selection Button
 
-        @ContentBuilder
+        @ViewBuilder
         private func MaxFailedLoginsButton() -> some View {
             StateAdapter(initialValue: false) { isPresented in
                 ChevronButton(
@@ -96,7 +96,7 @@ extension ServerUserPermissionsView {
 
         // MARK: - Failed Login Validation
 
-        @ContentBuilder
+        @ViewBuilder
         private var MaxSessionsView: some View {
             Section(
                 L10n.maximumSessionsPolicy,
@@ -126,7 +126,7 @@ extension ServerUserPermissionsView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func MaxSessionsButton() -> some View {
             StateAdapter(initialValue: false) { isPresented in
                 ChevronButton(

@@ -67,7 +67,7 @@ struct PosterGroup<Library: PagingLibrary>: ContentGroup where Library.Element: 
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(with viewModel: PagingLibraryViewModel<Library>) -> some View {
         PosterHStackLibrarySection(
             group: self,

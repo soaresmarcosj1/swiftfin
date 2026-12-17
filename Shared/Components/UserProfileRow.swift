@@ -24,7 +24,7 @@ extension SettingsView {
 
         var action: (() -> Void)?
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button {
                 action?()

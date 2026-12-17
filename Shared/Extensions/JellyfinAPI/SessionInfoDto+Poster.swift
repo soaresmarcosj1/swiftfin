@@ -61,7 +61,7 @@ extension SessionInfoDto: Poster {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterLabel: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(displayTitle)
@@ -77,12 +77,12 @@ extension SessionInfoDto: Poster {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterContextMenu: some View {
         SessionPosterContextMenu(session: self)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func posterOverlay(for displayType: PosterDisplayType) -> some View {
         SessionPosterOverlay(session: self, displayType: displayType)
     }
@@ -94,7 +94,7 @@ extension SessionInfoDto: Poster {
         nowPlayingItem?.imageSources(for: displayType, environment: environment) ?? []
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func transform(image: Image, displayType: PosterDisplayType) -> some View {
         if let nowPlayingItem {
             nowPlayingItem.transform(image: image, displayType: displayType)
@@ -115,7 +115,7 @@ private struct SessionPosterContextMenu: View {
         session.playState?.isPaused == true
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if let itemID = session.nowPlayingItem?.id {
             Button(L10n.goToItem, systemImage: "info.circle") {
@@ -175,7 +175,7 @@ private struct SessionPosterOverlay: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if session.nowPlayingItem != nil, let playState = session.playState {
             VStack(spacing: 0) {

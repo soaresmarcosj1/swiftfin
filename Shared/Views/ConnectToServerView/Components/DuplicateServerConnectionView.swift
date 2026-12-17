@@ -21,7 +21,7 @@ extension ConnectToServerView {
         let server: ServerState
         let action: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         var standardView: some View {
             NavigationStack {
                 Form {
@@ -71,7 +71,7 @@ extension ConnectToServerView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var largeView: some View {
             VStack(spacing: 8) {
                 Text(L10n.connection)

@@ -39,7 +39,7 @@ extension VideoPlayer {
             displayType: PosterDisplayType = .landscape,
             size: PosterDisplayType.Size = .small,
             action: @escaping (Data.Element) -> Void,
-            @ContentBuilder content: @escaping (Data.Element) -> Content
+            @ViewBuilder content: @escaping (Data.Element) -> Content
         ) {
             self.data = data
             self.currentElementID = currentElementID
@@ -57,7 +57,7 @@ extension VideoPlayer {
             return element.id == currentElementID
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func elementRow(_ element: Data.Element) -> some View {
             ListRow(insets: .init(horizontal: viewLayout.edgePadding)) {
                 PosterImage(item: element, type: displayType, size: size)
@@ -77,7 +77,7 @@ extension VideoPlayer {
             .accessibilityAddTraits(isCurrent(element) ? .isSelected : [])
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func elementButton(_ element: Data.Element) -> some View {
             PosterButton(item: element, displayType: displayType, size: size) { _ in
                 action(element)
@@ -86,7 +86,7 @@ extension VideoPlayer {
             .accessibilityAddTraits(isCurrent(element) ? .isSelected : [])
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var standardView: some View {
             CompactOrRegularView(isCompact: isCompact) {
                 CollectionVGrid(
@@ -127,7 +127,7 @@ extension VideoPlayer {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var largeView: some View {
             standardView
         }

@@ -24,7 +24,7 @@ extension ItemView {
         var alignment: HorizontalAlignment = .center
         var flowDirection: FlowLayout.Direction = .up
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             if attributes.isNotEmpty {
                 FlowLayout(
@@ -47,7 +47,7 @@ extension ItemView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func CriticRating() -> some View {
             if let criticRating = item.criticRating {
                 Label {
@@ -65,7 +65,7 @@ extension ItemView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func CommunityRating() -> some View {
             if let communityRating = item.communityRating {
                 Label {
@@ -78,7 +78,7 @@ extension ItemView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func OfficialRating() -> some View {
             if let officialRating = item.officialRating {
                 EmptyLabel(officialRating)
@@ -86,7 +86,7 @@ extension ItemView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func VideoQuality() -> some View {
             if let mediaStreams = selectedMediaSource?.mediaStreams {
                 if mediaStreams.has4KVideo {
@@ -107,7 +107,7 @@ extension ItemView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func AudioChannels() -> some View {
             if let mediaStreams = selectedMediaSource?.mediaStreams {
                 if mediaStreams.has51AudioChannelLayout {
@@ -121,7 +121,7 @@ extension ItemView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func Subtitles() -> some View {
             if let mediaStreams = selectedMediaSource?.mediaStreams,
                mediaStreams.hasSubtitles {

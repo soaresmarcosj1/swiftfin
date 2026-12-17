@@ -50,7 +50,7 @@ struct BaseItemDtoPosterLabel: View {
         isProgram || episodeLocator != nil || subtitle != nil
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var programSchedule: some View {
         if let startDate = item.startDate {
             ViewThatFits {
@@ -71,7 +71,7 @@ struct BaseItemDtoPosterLabel: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func programStartDate(_ date: Date) -> some View {
         if Calendar.current.isDateInToday(date) {
             Text(date, style: .time)
@@ -80,7 +80,7 @@ struct BaseItemDtoPosterLabel: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var subtitleView: some View {
         if isProgram {
             DotHStack {
@@ -106,7 +106,7 @@ struct BaseItemDtoPosterLabel: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         AlternateLayoutView(alignment: .topLeading) {
             VStack(spacing: 2) {

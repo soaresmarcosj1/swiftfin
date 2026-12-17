@@ -31,7 +31,7 @@ struct FillAttributeBadgeLabelStyle: LabelStyle {
         font ?? .caption.weight(.semibold)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func content(configuration: Configuration) -> some View {
         HStack(spacing: 2) {
             configuration.icon
@@ -40,7 +40,7 @@ struct FillAttributeBadgeLabelStyle: LabelStyle {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         content(configuration: configuration)
             .padding(.init(vertical: 1, horizontal: 4))
@@ -66,7 +66,7 @@ struct OutlineAttributeBadgeLabelStyle: LabelStyle {
         font ?? .caption.weight(.semibold)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 2) {
             configuration.icon

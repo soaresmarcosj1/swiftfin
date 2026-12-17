@@ -30,7 +30,7 @@ extension VideoPlayer.PlaybackControls.Toolbar.ActionButtons {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func content(playbackItem: MediaPlayerItem) -> some View {
             @Bindable
             var playbackItem = playbackItem
@@ -49,7 +49,7 @@ extension VideoPlayer.PlaybackControls.Toolbar.ActionButtons {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             if let playbackItem = mediaSession.playbackItem {
                 Menu(L10n.audio, systemImage: systemImage) {

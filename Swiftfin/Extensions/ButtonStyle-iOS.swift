@@ -28,7 +28,7 @@ struct IsPressedButtonStyle: ButtonStyle {
 
     let isPressed: (Bool) -> Void
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .onChange(of: configuration.isPressed) {

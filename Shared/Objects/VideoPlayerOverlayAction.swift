@@ -25,7 +25,7 @@ struct VideoPlayerOverlayAction: Identifiable {
         id: UUID = UUID(),
         action: @escaping @MainActor () -> Void,
         onDismiss: @escaping @MainActor () -> Void = {},
-        @ContentBuilder label: () -> some View
+        @ViewBuilder label: () -> some View
     ) {
         self.id = id
         self.label = AnyView(label())

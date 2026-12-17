@@ -21,7 +21,7 @@ struct ItemOverviewView: View {
     @SharedBaseItem
     var item: BaseItemDto
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ScrollView {
             VStack(alignment: viewLayout.value(standard: .leading, large: .center), spacing: 10) {

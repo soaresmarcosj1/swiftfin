@@ -56,7 +56,7 @@ struct TextSubtitleReporting: ViewModifier {
         report.lastCaptions = captions
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .onAppear {

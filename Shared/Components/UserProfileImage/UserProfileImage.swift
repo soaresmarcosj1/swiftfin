@@ -31,7 +31,7 @@ struct UserProfileImage: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             Rectangle()

@@ -27,7 +27,7 @@ struct PlaybackAdjustmentSupplement {
 
 extension PlaybackAdjustmentSupplement: VideoPlayerSupplement {
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         AdjustmentView(supplement: self)
     }
@@ -45,7 +45,7 @@ extension PlaybackAdjustmentSupplement: VideoPlayerSupplement {
 
         let supplement: PlaybackAdjustmentSupplement
 
-        @ContentBuilder
+        @ViewBuilder
         private var content: some View {
             PlaybackAdjustmentSlider(
                 value: supplement.value(mediaSession),
@@ -67,12 +67,12 @@ extension PlaybackAdjustmentSupplement: VideoPlayerSupplement {
             .padding(.bottom, viewState.supplementInsets.bottom)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var standardView: some View {
             content
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var largeView: some View {
             content
                 .focusSection()

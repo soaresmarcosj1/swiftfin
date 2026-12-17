@@ -28,7 +28,7 @@ struct CinematicSelectionContentGroup: ContentGroup {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(with viewModel: CinematicSelectionContentGroupViewModel) -> some View {
         SelectionView(viewModel: viewModel)
     }
@@ -64,7 +64,7 @@ struct CinematicSelectionContentGroup: ContentGroup {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             let items = viewModel.hasResumeItems ? viewModel.resumeViewModel.elements.elements : viewModel.recentlyAddedViewModel.elements
                 .elements
@@ -112,7 +112,7 @@ struct CinematicRecentlyAddedContentGroup: ContentGroup {
         viewModel.hasResumeItems && viewModel.recentlyAddedViewModel.elements.isNotEmpty
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(with viewModel: CinematicSelectionContentGroupViewModel) -> some View {
         PosterHStackLibrarySection(
             group: viewModel.recentlyAddedGroup,

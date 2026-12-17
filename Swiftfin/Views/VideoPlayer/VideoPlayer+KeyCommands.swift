@@ -29,7 +29,7 @@ extension VideoPlayer {
         @Toaster
         private var toaster: ToastProxy
 
-        @ContentBuilder
+        @ViewBuilder
         func body(content: Content) -> some View {
             content
                 .keyCommands {

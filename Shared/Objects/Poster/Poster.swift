@@ -36,19 +36,19 @@ protocol Poster: Displayable, Hashable, Identifiable, SystemImageable {
     ) -> [ImageSource]
 
     @MainActor
-    @ContentBuilder
+    @ViewBuilder
     func transform(image: Image, displayType: PosterDisplayType) -> ImageBody
 
     @MainActor
-    @ContentBuilder
+    @ViewBuilder
     var posterLabel: LabelBody { get }
 
     @MainActor
-    @ContentBuilder
+    @ViewBuilder
     var posterContextMenu: ContextMenuBody { get }
 
     @MainActor
-    @ContentBuilder
+    @ViewBuilder
     func posterOverlay(for displayType: PosterDisplayType) -> OverlayBody
 }
 
@@ -131,10 +131,10 @@ extension Poster {
 @MainActor
 extension View {
 
-    @ContentBuilder
+    @ViewBuilder
     func posterContextMenu<Item: Poster>(
         for item: Item,
-        @ContentBuilder preview: @escaping (CGSize) -> some View
+        @ViewBuilder preview: @escaping (CGSize) -> some View
     ) -> some View {
         if Item.ContextMenuBody.self == EmptyView.self {
             self
@@ -143,10 +143,10 @@ extension View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func posterContextMenu<Item: Poster>(
         for item: Item,
-        @ContentBuilder preview: @escaping () -> some View
+        @ViewBuilder preview: @escaping () -> some View
     ) -> some View {
         if Item.ContextMenuBody.self == EmptyView.self {
             self
@@ -168,7 +168,7 @@ private struct SizedPosterContextMenuModifier<Item: Poster, Preview: View>: View
     let item: Item
     let preview: (CGSize) -> Preview
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .trackingSize($size)

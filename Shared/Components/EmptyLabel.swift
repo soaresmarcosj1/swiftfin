@@ -16,7 +16,7 @@ struct EmptyLabel: View {
         self.title = text.textBody
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Label {
             title

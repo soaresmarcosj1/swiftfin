@@ -104,7 +104,7 @@ struct LocalUserAuthenticationModifier: ViewModifier {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .environment(

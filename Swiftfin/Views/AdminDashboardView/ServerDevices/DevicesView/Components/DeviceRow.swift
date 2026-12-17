@@ -42,7 +42,7 @@ extension DevicesView {
 
         // MARK: - Device Image View
 
-        @ContentBuilder
+        @ViewBuilder
         private var deviceImage: some View {
             ZStack {
                 device.type.clientColor
@@ -64,7 +64,7 @@ extension DevicesView {
 
         // MARK: - Row Content
 
-        @ContentBuilder
+        @ViewBuilder
         private var rowContent: some View {
             HStack {
                 VStack(alignment: .leading) {
@@ -100,7 +100,7 @@ extension DevicesView {
 
         // MARK: - Body
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ListRow {
                 deviceImage

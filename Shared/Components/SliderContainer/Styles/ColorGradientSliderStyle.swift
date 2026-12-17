@@ -13,7 +13,7 @@ struct ColorGradientSliderStyle: SliderContainerStyle {
     let color: Color
     let component: WritableKeyPath<Color.RGBA, CGFloat>
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: SliderContainerStyleConfiguration) -> some View {
         ColorGradientSliderStyleContent(
             configuration: configuration,
@@ -39,7 +39,7 @@ private struct ColorGradientSliderStyleContent: View {
     let color: Color
     let component: WritableKeyPath<Color.RGBA, CGFloat>
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Capsule()
             .fill(

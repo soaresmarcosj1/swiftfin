@@ -57,7 +57,7 @@ extension ServerUsersView {
 
         // MARK: - User Image View
 
-        @ContentBuilder
+        @ViewBuilder
         private var userImage: some View {
             ZStack {
                 UserProfileImage(
@@ -76,7 +76,7 @@ extension ServerUsersView {
 
         // MARK: - Row Content
 
-        @ContentBuilder
+        @ViewBuilder
         private var rowContent: some View {
             HStack {
                 VStack(alignment: .leading) {
@@ -112,7 +112,7 @@ extension ServerUsersView {
 
         // MARK: - Body
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ListRow {
                 userImage

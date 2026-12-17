@@ -23,14 +23,14 @@ struct NavigationBarMenuButtonModifier<MenuContent: View>: ViewModifier {
     init(
         isLoading: Bool = false,
         isHidden: Bool = false,
-        @ContentBuilder menuContent: () -> MenuContent
+        @ViewBuilder menuContent: () -> MenuContent
     ) {
         self.isLoading = isLoading
         self.isHidden = isHidden
         self.menuContent = menuContent()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Self.Content) -> some View {
         content
             .toolbar {

@@ -27,7 +27,7 @@ private struct FilterTrackLabelStyle: LabelStyle {
         metrics.minimumHeight - 2 * metrics.horizontalPadding
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func icon(_ image: some View) -> some View {
         image
             #if os(tvOS)
@@ -35,7 +35,7 @@ private struct FilterTrackLabelStyle: LabelStyle {
             #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: viewLayout.value(standard: 4, large: metrics.labelSpacing)) {
             if iconEdge == .leading {
@@ -142,7 +142,7 @@ struct FilterTrack: View {
         viewModel.reset(filterType: nil)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func buttonIcon(for target: FocusTarget) -> some View {
         Image(systemName: target.systemImage)
             #if os(tvOS)
@@ -152,7 +152,7 @@ struct FilterTrack: View {
             #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func buttonLabel(for target: FocusTarget) -> some View {
         Label {
             Text(target.title)
@@ -161,7 +161,7 @@ struct FilterTrack: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var menuActions: some View {
         Button(
             viewModel.selectedSavedFilter == nil ? L10n.save : L10n.edit,
@@ -180,7 +180,7 @@ struct FilterTrack: View {
             .disabled(!viewModel.hasActiveFilters)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func button(for target: FocusTarget) -> some View {
         Group {
             switch target {
@@ -248,7 +248,7 @@ struct FilterTrack: View {
         .accessibilityLabel(target.title)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ForEach(targets, id: \.self) { target in
             button(for: target)

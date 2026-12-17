@@ -12,7 +12,7 @@ struct PictureInPictureSubtitleOverlay: View {
 
     let presentation: TextSubtitlePresentation
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         GeometryReader { geometry in
             if let snapshot = presentation.snapshot {

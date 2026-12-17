@@ -20,7 +20,7 @@ struct DebugSettingsView: View {
     @Default(.sendProgressReports)
     private var sendProgressReports
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form(systemImage: "ladybug") {
             Section(L10n.settings) {

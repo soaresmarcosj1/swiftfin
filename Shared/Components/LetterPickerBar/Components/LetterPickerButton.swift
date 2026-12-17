@@ -45,7 +45,7 @@ extension LetterPickerBar {
             isFocused ? .primary : theme.accentColor
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(action: action) {
                 Text(letter.value)

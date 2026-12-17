@@ -40,7 +40,7 @@ struct SeeMoreText: View {
         self.isTruncatedBinding = isTruncated
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var seeMoreText: some View {
         Text(L10n.seeMore)
             .textCase(.uppercase)
@@ -48,7 +48,7 @@ struct SeeMoreText: View {
             .lineLimit(1, reservesSpace: false)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         text
             .trackingSize($layoutTextSize)

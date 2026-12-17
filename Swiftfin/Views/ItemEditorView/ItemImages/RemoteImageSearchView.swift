@@ -56,7 +56,7 @@ struct RemoteImageSearchView: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ImageElementsView(
             itemImageViewModel: viewModel,
@@ -114,7 +114,7 @@ extension RemoteImageSearchView {
             self.viewModel = viewModel
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var gridView: some View {
             if viewModel.elements.isEmpty {
                 ContentUnavailableView(
@@ -134,7 +134,7 @@ extension RemoteImageSearchView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func imageButton(_ image: RemoteImageInfo) -> some View {
             PosterButton(
                 item: image,
@@ -151,7 +151,7 @@ extension RemoteImageSearchView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ZStack {
                 switch viewModel.state {
@@ -179,7 +179,7 @@ extension RemoteImageSearchView {
             self.providersViewModel = viewModel.remoteImageProvidersLibrary
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Group {
                 if remoteImagesViewModel.library.imageType == .mobileBackdrop {

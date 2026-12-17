@@ -20,7 +20,7 @@ extension VideoPlayer.PlaybackControls {
 
         let previewImageProvider: PreviewImageProvider
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ZStack {
                 Color.black

@@ -19,7 +19,7 @@ struct QueueErrorView: PresentationView {
 
     let retry: () -> Void
 
-    @ContentBuilder
+    @ViewBuilder
     private var retryButton: some View {
         AlternateLayoutView {
             Label(L10n.retry, systemImage: "arrow.clockwise")
@@ -41,7 +41,7 @@ struct QueueErrorView: PresentationView {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var errorCard: some View {
         VStack(alignment: .leading, spacing: viewLayout.edgePadding / 2) {
             Text(L10n.unknownError)
@@ -64,7 +64,7 @@ struct QueueErrorView: PresentationView {
         .focusSection()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var standardView: some View {
         CompactOrRegularView(isCompact: viewState.isCompact) {
             ErrorView(error: ErrorMessage(L10n.unknownError))
@@ -76,7 +76,7 @@ struct QueueErrorView: PresentationView {
         .padding(.trailing, viewState.supplementInsets.trailing)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var largeView: some View {
         errorCard
     }

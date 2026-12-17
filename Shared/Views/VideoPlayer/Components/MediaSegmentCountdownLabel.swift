@@ -14,7 +14,7 @@ struct MediaSegmentCountdownLabel: View {
     let deadline: Date?
     let remaining: TimeInterval
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Label {
             Text(L10n.cancel)

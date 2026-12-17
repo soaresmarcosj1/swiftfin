@@ -132,7 +132,7 @@ extension UserViewLibraryElement: @MainActor LibraryElement {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(
         libraryStyle: LibraryStyle,
         action: (() -> Void)?
@@ -194,7 +194,7 @@ private struct UserViewLibraryGridElement: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Button {
             element.libraryDidSelectElement(router: router, in: namespace)
@@ -232,7 +232,7 @@ private struct UserViewLibraryGridElement: View {
         .accessibilityLabel(element.displayTitle)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var titleLabel: some View {
         Text(element.displayTitle)
             .font(.title2)
@@ -242,7 +242,7 @@ private struct UserViewLibraryGridElement: View {
             .frame(alignment: .center)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func titleLabelOverlay(with content: some View) -> some View {
         ZStack {
             content
@@ -281,7 +281,7 @@ private struct UserViewLibraryListElement: View {
 
     let element: UserViewLibraryElement
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ListRow(insets: .init(vertical: 8, horizontal: viewLayout.edgePadding)) {
             imageView
@@ -305,7 +305,7 @@ private struct UserViewLibraryListElement: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var imageView: some View {
         ZStack {
             Color.secondarySystemFill

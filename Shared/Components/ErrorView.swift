@@ -42,7 +42,7 @@ struct ErrorView<ErrorType: Error>: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         VStack {
             Image(systemName: systemImage)

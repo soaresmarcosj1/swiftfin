@@ -15,7 +15,7 @@ struct ThemePreferencesModifier: ViewModifier {
     @InjectedObject(\.userSessionManager)
     private var userSessionManager
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .modifier(StoredThemePreferencesModifier(userID: userSessionManager.currentSession?.user.id))
@@ -58,7 +58,7 @@ private struct StoredThemePreferencesModifier: ViewModifier {
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .background {

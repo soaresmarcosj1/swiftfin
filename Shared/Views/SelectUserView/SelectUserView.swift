@@ -155,7 +155,7 @@ struct SelectUserView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var splashScreenBackground: some View {
         let sources = splashScreenImageSources
 
@@ -178,7 +178,7 @@ struct SelectUserView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         VStack(spacing: 0) {
             ZStack {
@@ -271,7 +271,7 @@ struct SelectUserView: View {
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var userToolbar: some View {
         Toolbar(
             servers: viewModel.servers.keys,
@@ -288,7 +288,7 @@ struct SelectUserView: View {
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {

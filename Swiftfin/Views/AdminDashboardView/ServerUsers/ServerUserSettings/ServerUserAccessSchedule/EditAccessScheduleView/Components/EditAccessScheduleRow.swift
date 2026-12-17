@@ -32,7 +32,7 @@ extension EditAccessScheduleView {
 
         // MARK: - Body
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(action: action) {
                 rowContent
@@ -46,7 +46,7 @@ extension EditAccessScheduleView {
 
         // MARK: - Row Content
 
-        @ContentBuilder
+        @ViewBuilder
         private var rowContent: some View {
             HStack {
                 VStack(alignment: .leading) {

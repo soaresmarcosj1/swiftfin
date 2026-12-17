@@ -82,7 +82,7 @@ struct BackportGlassEffectModifier<BackgroundShape: Shape>: ViewModifier {
         Color.gray.opacity(0.3)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         if glass.selectionAppearance != nil {
             appearanceBody(
@@ -95,13 +95,13 @@ struct BackportGlassEffectModifier<BackgroundShape: Shape>: ViewModifier {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func appearanceBody(_ content: some View) -> some View {
         platformAppearanceBody(content)
             .contentShape(shape)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func platformAppearanceBody(_ content: some View) -> some View {
         if #available(iOS 26.0, *), UIDevice.supportsLiquidGlass {
             glassBody(content)
@@ -128,7 +128,7 @@ struct BackportGlassEffectModifier<BackgroundShape: Shape>: ViewModifier {
         return AnyShapeStyle(selectionAppearance.foregroundColor)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var legacyBackground: some View {
         if glass.isVisible {
             if let resolvedTint {
@@ -149,7 +149,7 @@ struct BackportGlassEffectModifier<BackgroundShape: Shape>: ViewModifier {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var appearanceBorder: some View {
         if glass.isVisible {
             shape
@@ -158,7 +158,7 @@ struct BackportGlassEffectModifier<BackgroundShape: Shape>: ViewModifier {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func legacyContent(_ content: some View) -> some View {
         content
             .background {
@@ -171,7 +171,7 @@ struct BackportGlassEffectModifier<BackgroundShape: Shape>: ViewModifier {
             }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func legacyBody(_ content: some View) -> some View {
         if glass.isVisible, glass.drawsLegacyShadow {
             legacyContent(content)
@@ -182,7 +182,7 @@ struct BackportGlassEffectModifier<BackgroundShape: Shape>: ViewModifier {
     }
 
     @available(iOS 26.0, tvOS 26.0, *)
-    @ContentBuilder
+    @ViewBuilder
     private func glassBody(_ content: some View) -> some View {
         if glass.isVisible {
             content

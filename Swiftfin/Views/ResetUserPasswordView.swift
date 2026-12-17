@@ -49,7 +49,7 @@ struct ResetUserPasswordView: View {
         newPassword == confirmNewPassword
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             if requiresCurrentPassword {

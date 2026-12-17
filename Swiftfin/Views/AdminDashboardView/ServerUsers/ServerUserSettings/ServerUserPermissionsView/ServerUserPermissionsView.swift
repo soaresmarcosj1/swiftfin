@@ -33,7 +33,7 @@ struct ServerUserPermissionsView: View {
 
     // MARK: - Body
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {
@@ -88,7 +88,7 @@ struct ServerUserPermissionsView: View {
         .errorMessage($viewModel.error)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             StatusSection(policy: $tempPolicy)

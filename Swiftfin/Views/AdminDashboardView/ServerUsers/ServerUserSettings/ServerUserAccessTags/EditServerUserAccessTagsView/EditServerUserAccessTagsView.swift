@@ -55,7 +55,7 @@ struct EditServerUserAccessTagsView: View {
         self._viewModel = StateObject(wrappedValue: viewModel)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {
@@ -136,7 +136,7 @@ struct EditServerUserAccessTagsView: View {
         .errorMessage($viewModel.error)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func makeRow(tag: TagWithAccess) -> some View {
         EditAccessTagRow(tag: tag.tag) {
             if isEditing {
@@ -150,7 +150,7 @@ struct EditServerUserAccessTagsView: View {
         .isSelected(selectedTags.contains(tag))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             ListTitleSection(
@@ -192,7 +192,7 @@ struct EditServerUserAccessTagsView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var navigationBarSelectView: some View {
         let isAllSelected = selectedTags.count == blockedTags.count + allowedTags.count
 
@@ -213,7 +213,7 @@ struct EditServerUserAccessTagsView: View {
         .enabled(isEditing)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var deleteSelectedConfirmationActions: some View {
         Button(L10n.cancel, role: .cancel) {}
 

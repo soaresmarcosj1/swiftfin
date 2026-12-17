@@ -21,7 +21,7 @@ struct MediaPeopleSupplement {
 
 extension MediaPeopleSupplement: VideoPlayerSupplement {
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         PeopleOverlay(supplement: self)
     }
@@ -44,7 +44,7 @@ extension MediaPeopleSupplement: VideoPlayerSupplement {
             supplement.people
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var standardView: some View {
             CompactOrRegularView(
                 isCompact: viewState.isCompact
@@ -55,7 +55,7 @@ extension MediaPeopleSupplement: VideoPlayerSupplement {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var compactView: some View {
             CollectionVGrid(
                 uniqueElements: people,
@@ -73,7 +73,7 @@ extension MediaPeopleSupplement: VideoPlayerSupplement {
             .padding(.trailing, viewState.supplementInsets.trailing)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func personView(for person: BaseItemPerson) -> some View {
             PosterButton(
                 item: person,
@@ -81,7 +81,7 @@ extension MediaPeopleSupplement: VideoPlayerSupplement {
             ) { _ in }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var regularView: some View {
             CollectionHStack(
                 uniqueElements: people,
@@ -103,7 +103,7 @@ extension MediaPeopleSupplement: VideoPlayerSupplement {
             .focusSection()
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var largeView: some View {
             standardView
         }
@@ -113,7 +113,7 @@ extension MediaPeopleSupplement: VideoPlayerSupplement {
 
         let person: BaseItemPerson
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(person.displayTitle)
@@ -140,7 +140,7 @@ extension MediaPeopleSupplement: VideoPlayerSupplement {
 
         let person: BaseItemPerson
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ListRow(insets: .init(horizontal: viewLayout.edgePadding)) {
                 PosterImage(

@@ -17,7 +17,7 @@ extension LabeledContentStyle where Self == LearnMoreLabeledContentStyle {
 
 struct LearnMoreLabeledContentStyle: LabeledContentStyle {
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             configuration.label
@@ -40,7 +40,7 @@ extension LabeledContentStyle where Self == DeviceProfileLabeledContentStyle {
 
 struct DeviceProfileLabeledContentStyle: LabeledContentStyle {
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             configuration.label
@@ -70,7 +70,7 @@ struct PlaybackInfoLabeledContentStyle: LabeledContentStyle {
     @FocusState
     private var isFocused: Bool
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 0) {
             configuration.label
@@ -111,7 +111,7 @@ extension LabeledContentStyle where Self == FocusableLabeledContentStyle {
 
 struct FocusableLabeledContentStyle: LabeledContentStyle {
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         #if os(tvOS)
         Button {} label: {

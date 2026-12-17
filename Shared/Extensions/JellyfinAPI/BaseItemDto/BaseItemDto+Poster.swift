@@ -75,17 +75,17 @@ extension BaseItemDto: Poster {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterLabel: some View {
         BaseItemDtoPosterLabel(item: self)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterContextMenu: some View {
         BaseItemDtoPosterContextMenu(item: self)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func posterOverlay(for displayType: PosterDisplayType) -> some View {
         ZStack {
             PosterIndicatorsOverlay(
@@ -186,7 +186,7 @@ extension BaseItemDto: Poster {
         return Array(sources.uniqued())
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func transform(image: Image, displayType: PosterDisplayType) -> some View {
         switch type {
         case .channel, .tvChannel:
@@ -233,7 +233,7 @@ private struct BaseItemDtoPosterContextMenu: View {
         item.userData?.isPlayed == true
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if let itemID = item.id {
             Button(L10n.goToItem, systemImage: "info.circle") {

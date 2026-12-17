@@ -20,14 +20,14 @@ struct RedrawOnNotificationView<Content: View, P>: View {
     init(
         _ key: Notifications.Key<P>,
         filter: @escaping (P) -> Bool = { _ in true },
-        @ContentBuilder content: @escaping () -> Content
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self.filter = filter
         self.key = key
         self.content = content()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         content
             .id(id)

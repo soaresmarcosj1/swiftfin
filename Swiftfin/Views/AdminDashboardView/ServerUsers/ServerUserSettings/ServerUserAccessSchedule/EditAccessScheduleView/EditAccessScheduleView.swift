@@ -28,7 +28,7 @@ struct EditAccessScheduleView: View {
         self.viewModel = viewModel
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             ListTitleSection(
@@ -132,7 +132,7 @@ struct EditAccessScheduleView: View {
         .errorMessage($viewModel.error)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var navigationBarSelectView: some View {
         let isAllSelected: Bool = selectedSchedules.count == viewModel.user.policy?.accessSchedules?.count
 
@@ -157,7 +157,7 @@ struct EditAccessScheduleView: View {
         .enabled(isEditing)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var deleteConfirmationActions: some View {
         Button(L10n.cancel, role: .cancel) {}
 

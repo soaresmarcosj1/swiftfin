@@ -17,7 +17,7 @@ extension SelectUserView {
 
         let action: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         private var imageView: some View {
             RelativeSystemImageView(systemName: "plus")
                 .foregroundStyle(Color.secondary)
@@ -26,7 +26,7 @@ extension SelectUserView {
                 .glassEffect(in: .circle)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var addUserButton: some View {
             Button(action: action) {
                 if viewLayout.isLarge {
@@ -57,7 +57,7 @@ extension SelectUserView {
             #endif
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             GeometryReader { geometry in
                 #if os(iOS)

@@ -30,21 +30,21 @@ struct CustomDeviceProfilesView: View {
         customDeviceProfileAction == .add || customProfiles.isNotEmpty
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var addButton: some View {
         Button(L10n.add) {
             router.route(to: .createDeviceProfile)
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func deleteButton(profile: CustomDeviceProfile) -> some View {
         Button(L10n.delete, systemImage: "trash", role: .destructive) {
             customProfiles.removeFirst(equalTo: profile)
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form(systemImage: "doc.on.doc") {
             behaviorView
@@ -64,7 +64,7 @@ struct CustomDeviceProfilesView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var behaviorView: some View {
         Section(L10n.behavior) {
             #if os(iOS)
@@ -90,7 +90,7 @@ struct CustomDeviceProfilesView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var customProfileView: some View {
         Section(customDeviceProfileAction == .add ? L10n.custom : L10n.profiles) {
             if customProfiles.isEmpty {
@@ -121,7 +121,7 @@ struct CustomDeviceProfilesView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var defaultProfileView: some View {
         if customDeviceProfileAction == .add {
             Section(L10n.default) {
@@ -152,7 +152,7 @@ struct CustomDeviceProfilesView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func profileView(
         useAsTranscodingProfile: Bool,
         audio: [AudioCodec],

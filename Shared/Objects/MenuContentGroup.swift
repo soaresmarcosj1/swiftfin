@@ -20,7 +20,7 @@ struct MenuContentGroup: Identifiable, Equatable {
     init(
         id: String = UUID().uuidString,
         isPrimary: Bool = false,
-        @ContentBuilder content: () -> some View
+        @ViewBuilder content: () -> some View
     ) {
         self.id = id
         self.isPrimary = isPrimary

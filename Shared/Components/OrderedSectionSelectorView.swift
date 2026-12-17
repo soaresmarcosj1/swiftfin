@@ -51,7 +51,7 @@ struct OrderedSectionSelectorView<Element: Displayable & Hashable>: View {
         UIDevice.impact(.light)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var editButton: some View {
         Button(isReordering ? L10n.done : L10n.edit) {
             editMode?.wrappedValue = isReordering ? .inactive : .active
@@ -63,10 +63,10 @@ struct OrderedSectionSelectorView<Element: Displayable & Hashable>: View {
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func button(
         for element: Element,
-        @ContentBuilder content: () -> some View
+        @ViewBuilder content: () -> some View
     ) -> some View {
         Button {
             select(element: element)
@@ -84,7 +84,7 @@ struct OrderedSectionSelectorView<Element: Displayable & Hashable>: View {
         .foregroundStyle(.primary, .secondary)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form(systemImage: systemImage) {
             Section(L10n.enabled) {

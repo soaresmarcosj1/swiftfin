@@ -31,7 +31,7 @@ struct FilterBarModifier: ViewModifier {
         FilterTrack.metrics(for: viewLayout).minimumHeight
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var filters: some View {
         let availableTypes = viewModel.availableFilterTypes(from: types)
 
@@ -59,7 +59,7 @@ struct FilterBarModifier: ViewModifier {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         if types.isEmpty {
             content

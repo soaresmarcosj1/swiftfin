@@ -25,7 +25,7 @@ extension SelectUserView {
 
         let servers: OrderedSet<ServerState>
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Menu {
                 Section {

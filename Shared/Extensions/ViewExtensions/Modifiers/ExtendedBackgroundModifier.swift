@@ -10,11 +10,11 @@ import SwiftUI
 
 extension View {
 
-    @ContentBuilder
+    @ViewBuilder
     func background(
         alignment: Alignment = .center,
         extendedBy insets: EdgeInsets,
-        @ContentBuilder background: () -> some View
+        @ViewBuilder background: () -> some View
     ) -> some View {
         modifier(
             ExtendedBackgroundModifier(
@@ -25,11 +25,11 @@ extension View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func mask(
         alignment: Alignment = .center,
         extendedBy insets: EdgeInsets,
-        @ContentBuilder mask: () -> some View
+        @ViewBuilder mask: () -> some View
     ) -> some View {
         modifier(
             ExtendedMaskModifier(
@@ -40,11 +40,11 @@ extension View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func overlay(
         alignment: Alignment = .center,
         extendedBy insets: EdgeInsets,
-        @ContentBuilder overlay: () -> some View
+        @ViewBuilder overlay: () -> some View
     ) -> some View {
         modifier(
             ExtendedOverlayModifier(
@@ -68,14 +68,14 @@ struct ExtendedBackgroundModifier<Background: View>: ViewModifier {
     init(
         alignment: Alignment,
         insets: EdgeInsets = .init(),
-        @ContentBuilder background: () -> Background
+        @ViewBuilder background: () -> Background
     ) {
         self.alignment = alignment
         self.background = background()
         self.insets = insets
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .trackingSize($contentSize)
@@ -102,14 +102,14 @@ struct ExtendedMaskModifier<Mask: View>: ViewModifier {
     init(
         alignment: Alignment,
         insets: EdgeInsets,
-        @ContentBuilder mask: () -> Mask
+        @ViewBuilder mask: () -> Mask
     ) {
         self.alignment = alignment
         self.insets = insets
         self.mask = mask()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .trackingSize($contentSize)
@@ -136,14 +136,14 @@ struct ExtendedOverlayModifier<Overlay: View>: ViewModifier {
     init(
         alignment: Alignment,
         insets: EdgeInsets,
-        @ContentBuilder overlay: () -> Overlay
+        @ViewBuilder overlay: () -> Overlay
     ) {
         self.alignment = alignment
         self.insets = insets
         self.overlay = overlay()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .trackingSize($contentSize)

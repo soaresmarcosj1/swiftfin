@@ -34,7 +34,7 @@ struct SearchView: View {
     @TabItemSelected
     private var tabItemSelected
 
-    @ContentBuilder
+    @ViewBuilder
     private var suggestionsView: some View {
         VStack(spacing: 20) {
             ForEach(viewModel.suggestions) { item in
@@ -50,7 +50,7 @@ struct SearchView: View {
         .multilineTextAlignment(.center)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         ScrollView {
             VStack(spacing: 0) {
@@ -98,7 +98,7 @@ struct SearchView: View {
         .scrollIndicators(.hidden)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {

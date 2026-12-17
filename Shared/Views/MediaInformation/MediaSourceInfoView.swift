@@ -22,7 +22,7 @@ struct MediaSourceInfoView: PresentationView {
 
     let source: MediaSourceInfo
 
-    @ContentBuilder
+    @ViewBuilder
     private func streamRow(_ stream: MediaStream) -> some View {
         ChevronButton(stream.displayTitle ?? .emptyDash) {
             router.route(to: .mediaStreamInfo(mediaStream: stream))
@@ -35,7 +35,7 @@ struct MediaSourceInfoView: PresentationView {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         Form {
             if let videoStreams = source.videoStreams,
@@ -67,7 +67,7 @@ struct MediaSourceInfoView: PresentationView {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var standardView: some View {
         contentView
             .navigationTitle(source.displayTitle)
@@ -82,7 +82,7 @@ struct MediaSourceInfoView: PresentationView {
             #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var largeView: some View {
         HStack {
             contentView

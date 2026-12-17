@@ -38,7 +38,7 @@ struct EPGChannelButton: View {
         channel.imageTags?[ImageType.primary.rawValue] != nil
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var channelContent: some View {
         if hasPrimaryImage {
             PosterImage(
@@ -72,7 +72,7 @@ struct EPGChannelButton: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         let layout = EPGLayout(viewLayout: viewLayout)
         let posterSize = min(

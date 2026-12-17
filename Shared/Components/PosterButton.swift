@@ -40,7 +40,7 @@ struct PosterButton<Item: Poster>: View {
         self.action = action
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func contextMenuPreview(width: CGFloat) -> some View {
         buttonLabel()
             .posterAccessibility(for: item)
@@ -50,7 +50,7 @@ struct PosterButton<Item: Poster>: View {
             .glassEffect(in: .rect(cornerRadius: 10))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func posterImage(overlay: some View) -> some View {
         PosterImage(
             item: item,
@@ -65,7 +65,7 @@ struct PosterButton<Item: Poster>: View {
         .hoverEffect(.highlight)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func buttonLabel(overlay: some View = EmptyView()) -> some View {
         VStack(alignment: .leading) {
             posterImage(overlay: overlay)
@@ -75,7 +75,7 @@ struct PosterButton<Item: Poster>: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Button {
             action(namespace)

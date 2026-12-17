@@ -27,7 +27,7 @@ extension NameIDPair: LibraryParent {
 
 extension NameIDPair: LibraryElement {
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(
         libraryStyle: LibraryStyle,
         action: (() -> Void)?
@@ -49,7 +49,7 @@ private struct NameIDPairLibraryListElement: View {
     let element: NameIDPair
     var action: (() -> Void)?
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Button {
             action?()

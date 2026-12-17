@@ -38,7 +38,7 @@ struct JellyfinWebView: View {
         return components.url
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             if let userSession, let url {

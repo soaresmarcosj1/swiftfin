@@ -29,7 +29,7 @@ extension ActiveSessionsView {
             return clamp(c / 100.0, min: 0, max: 1)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var playbackInformation: some View {
             HStack(alignment: .top) {
                 FlowLayout(
@@ -83,7 +83,7 @@ extension ActiveSessionsView {
             .font(.subheadline)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             VStack {
                 ProgressView(value: playbackPercentage)

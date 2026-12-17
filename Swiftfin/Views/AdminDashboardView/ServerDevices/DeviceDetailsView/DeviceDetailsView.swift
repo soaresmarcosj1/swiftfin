@@ -31,7 +31,7 @@ struct DeviceDetailsView: View {
         self.viewModel = viewModel
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             if let userID = device.lastUserID,

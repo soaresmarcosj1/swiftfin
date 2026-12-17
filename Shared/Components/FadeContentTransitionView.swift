@@ -20,7 +20,7 @@ struct FadeContentTransitionView<Item: Hashable, Content: View>: PlatformViewRep
         item: Item,
         duration: TimeInterval = 0.35,
         debounce: TimeInterval? = nil,
-        @ContentBuilder content: @escaping (Item) -> Content
+        @ViewBuilder content: @escaping (Item) -> Content
     ) {
         self.item = item
         self.duration = duration

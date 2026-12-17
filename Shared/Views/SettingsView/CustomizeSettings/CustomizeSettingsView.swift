@@ -22,7 +22,7 @@ struct CustomizeSettingsView: View {
     @Router
     private var router
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form(systemImage: "gear") {
             #if os(tvOS)

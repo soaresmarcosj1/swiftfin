@@ -62,7 +62,7 @@ extension ItemView {
                 return layoutDirection == .leftToRight ? offset : -offset
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var logo: some View {
                 ImageView(
                     provider.item.imageSource(
@@ -94,7 +94,7 @@ extension ItemView {
                 .accessibilityRemoveTraits(.isImage)
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var overlay: some View {
                 VStack(alignment: .center, spacing: 10) {
                     ZStack(alignment: .bottom) {
@@ -149,7 +149,7 @@ extension ItemView {
                 }
             }
 
-            @ContentBuilder
+            @ViewBuilder
             var body: some View {
                 overlay
                     .edgePadding(.horizontal)

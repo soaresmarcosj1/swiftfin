@@ -33,7 +33,7 @@ struct ServerUserParentalRatingView: View {
         self.tempPolicy = policy
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             maxParentalRatingsView
@@ -85,7 +85,7 @@ struct ServerUserParentalRatingView: View {
         .errorMessage($viewModel.error)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var maxParentalRatingsView: some View {
         Section(
             L10n.maxParentalRating,
@@ -105,7 +105,7 @@ struct ServerUserParentalRatingView: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var blockUnratedItemsView: some View {
         Section {
             ForEach(UnratedItem.allCases.sorted(using: \.displayTitle), id: \.self) { item in

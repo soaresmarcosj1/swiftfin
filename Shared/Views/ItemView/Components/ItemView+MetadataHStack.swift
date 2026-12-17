@@ -16,7 +16,7 @@ extension ItemView {
         @SharedBaseItem
         var item: BaseItemDto
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             DotHStack {
                 if let firstGenre = item.genres?.first {

@@ -25,7 +25,7 @@ struct ImageView<_Image: View, Placeholder: View, Failure: View>: View {
     private var placeholder: (ImageSource) -> Placeholder
     private var failure: Failure
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if let currentSource = sources.first {
             LazyImage(url: currentSource.url, transaction: .init(animation: .linear)) { state in
@@ -86,7 +86,7 @@ extension ImageView where _Image == Image, Placeholder == DefaultPlaceholderView
 extension ImageView {
 
     func image<NewImage: View>(
-        @ContentBuilder _ content: @escaping (UIImage) -> NewImage
+        @ViewBuilder _ content: @escaping (UIImage) -> NewImage
     ) -> ImageView<NewImage, Placeholder, Failure> {
         ImageView<NewImage, Placeholder, Failure>(
             sources: sources,
@@ -98,7 +98,7 @@ extension ImageView {
     }
 
     func image<NewImage: View>(
-        @ContentBuilder _ content: @escaping (Image) -> NewImage
+        @ViewBuilder _ content: @escaping (Image) -> NewImage
     ) -> ImageView<NewImage, Placeholder, Failure> {
         ImageView<NewImage, Placeholder, Failure>(
             sources: sources,
@@ -114,7 +114,7 @@ extension ImageView {
     }
 
     func placeholder<NewPlaceholder: View>(
-        @ContentBuilder _ content: @escaping (ImageSource) -> NewPlaceholder
+        @ViewBuilder _ content: @escaping (ImageSource) -> NewPlaceholder
     ) -> ImageView<_Image, NewPlaceholder, Failure> {
         ImageView<_Image, NewPlaceholder, Failure>(
             sources: sources,
@@ -126,7 +126,7 @@ extension ImageView {
     }
 
     func failure<NewFailure: View>(
-        @ContentBuilder _ content: @escaping () -> NewFailure
+        @ViewBuilder _ content: @escaping () -> NewFailure
     ) -> ImageView<_Image, Placeholder, NewFailure> {
         ImageView<_Image, Placeholder, NewFailure>(
             sources: sources,
@@ -144,7 +144,7 @@ struct DefaultPlaceholderView: View {
 
     let blurHash: String?
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if let blurHash {
             Image(

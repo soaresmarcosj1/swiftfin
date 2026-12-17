@@ -17,7 +17,7 @@ struct ServerBackupView: View {
     @StateObject
     private var viewModel = ServerBackupViewModel()
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             ListTitleSection(
@@ -42,7 +42,7 @@ struct ServerBackupView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {

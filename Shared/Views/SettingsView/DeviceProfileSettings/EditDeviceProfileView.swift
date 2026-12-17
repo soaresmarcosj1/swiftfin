@@ -47,7 +47,7 @@ extension CustomDeviceProfilesView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             contentView
                 .interactiveDismissDisabled(true)
@@ -97,7 +97,7 @@ extension CustomDeviceProfilesView {
                 #endif
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var contentView: some View {
             Form(systemImage: "doc") {
                 Section(L10n.behavior) {
@@ -133,7 +133,7 @@ extension CustomDeviceProfilesView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func componentLabel(_ title: String, value: String) -> some View {
             LabeledContent {
                 if value.isEmpty {

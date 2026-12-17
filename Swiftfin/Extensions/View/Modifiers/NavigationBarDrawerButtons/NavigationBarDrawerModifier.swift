@@ -16,7 +16,7 @@ struct NavigationBarFilterDrawerModifier: ViewModifier {
     let types: [ItemFilterType]
     let viewModel: FilterViewModel
 
-    @ContentBuilder
+    @ViewBuilder
     private var drawer: some View {
         ScrollView(.horizontal) {
             HStack {
@@ -33,7 +33,7 @@ struct NavigationBarFilterDrawerModifier: ViewModifier {
         .scrollClipDisabled()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         if types.isEmpty {
             content

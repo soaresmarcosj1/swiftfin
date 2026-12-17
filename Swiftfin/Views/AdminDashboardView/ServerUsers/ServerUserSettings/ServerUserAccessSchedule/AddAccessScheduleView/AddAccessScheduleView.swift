@@ -75,7 +75,7 @@ struct AddAccessScheduleView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form {
             Section(L10n.dayOfWeek) {

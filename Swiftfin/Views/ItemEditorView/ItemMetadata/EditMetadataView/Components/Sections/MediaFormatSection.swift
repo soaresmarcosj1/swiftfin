@@ -17,7 +17,7 @@ extension EditMetadataView {
         @Binding
         var item: BaseItemDto
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Section(L10n.format) {
                 TextField(

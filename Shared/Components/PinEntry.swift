@@ -10,7 +10,7 @@ import SwiftUI
 
 extension View {
 
-    @ContentBuilder
+    @ViewBuilder
     func pinEntry(
         isPresented: Binding<Bool>,
         requestID: UUID? = nil,
@@ -46,7 +46,7 @@ private struct PinEntryModifier: ViewModifier {
         completion(result)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             #if os(tvOS)

@@ -33,7 +33,7 @@ struct ServerUserLiveTVAccessView: View {
         self.tempPolicy = policy
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             Section(L10n.access) {

@@ -44,8 +44,8 @@ struct Stepper<
         in range: ClosedRange<Value>,
         step: Value.Stride = 1,
         format: Format,
-        @ContentBuilder label: @escaping () -> Label,
-        @ContentBuilder content: @escaping () -> Content
+        @ViewBuilder label: @escaping () -> Label,
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self._value = value
         self.content = content
@@ -58,7 +58,7 @@ struct Stepper<
 
     // MARK: - Body
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ChevronButton {
             isPresented = true
@@ -132,8 +132,8 @@ extension Stepper where Format == VerbatimFormatStyle<Value> {
         value: Binding<Value>,
         in range: ClosedRange<Value>,
         step: Value.Stride = 1,
-        @ContentBuilder label: @escaping () -> Label,
-        @ContentBuilder content: @escaping () -> Content
+        @ViewBuilder label: @escaping () -> Label,
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self.init(
             title,
@@ -176,7 +176,7 @@ extension Stepper where Format == VerbatimFormatStyle<Value>, Content == EmptyVi
         value: Binding<Value>,
         in range: ClosedRange<Value>,
         step: Value.Stride = 1,
-        @ContentBuilder label: @escaping () -> Label
+        @ViewBuilder label: @escaping () -> Label
     ) {
         self.init(
             title,

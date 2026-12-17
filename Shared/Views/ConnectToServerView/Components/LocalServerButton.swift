@@ -20,7 +20,7 @@ extension ConnectToServerView {
         let server: ServerState
         let action: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(action: action) {
                 HStack {

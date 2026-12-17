@@ -15,7 +15,7 @@ extension EditMetadataView {
 
         let item: Binding<BaseItemDto>
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Section(L10n.metadataPreferences) {
                 CulturePicker(

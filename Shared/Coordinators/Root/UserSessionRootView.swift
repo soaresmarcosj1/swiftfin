@@ -18,7 +18,7 @@ struct UserSessionRootView: View {
     @InjectedObject(\.userSessionManager)
     private var userSessionManager
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch userSessionManager.state {
@@ -61,11 +61,11 @@ private struct PosterPreferencesEnvironment<Content: View>: View {
 
     let content: Content
 
-    init(@ContentBuilder content: () -> Content) {
+    init(@ViewBuilder content: () -> Content) {
         self.content = content()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         content
             .environment(\.posterConfiguration, posterConfiguration)

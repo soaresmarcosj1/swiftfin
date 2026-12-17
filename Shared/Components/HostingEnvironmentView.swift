@@ -17,7 +17,7 @@ struct HostingEnvironmentView<Content: View>: View {
     let content: Content
     var environment: EnvironmentValues
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         content
             .environment(\.theme, environment.theme)

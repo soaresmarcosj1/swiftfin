@@ -15,7 +15,7 @@ struct UnplayedIndicator: View {
 
     let count: Int?
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if let count, count > 0 {
             Quadrant(.topTrailing) {

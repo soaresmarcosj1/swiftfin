@@ -53,7 +53,7 @@ struct AddPluginRepositoryView: View {
         return url.normalizedServerConnectionURL
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form {
             Section {

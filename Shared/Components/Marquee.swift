@@ -38,7 +38,7 @@ struct Marquee<Content: View>: View {
 
     private let content: Content
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         switch axis {
         case .horizontal:
@@ -50,7 +50,7 @@ struct Marquee<Content: View>: View {
 
     // MARK: - Horizontal
 
-    @ContentBuilder
+    @ViewBuilder
     private var horizontalBody: some View {
         ViewThatFits(in: .horizontal) {
             content
@@ -138,7 +138,7 @@ struct Marquee<Content: View>: View {
 
     // MARK: - Vertical
 
-    @ContentBuilder
+    @ViewBuilder
     private var verticalBody: some View {
         ViewThatFits(in: .vertical) {
             content
@@ -342,7 +342,7 @@ extension Marquee {
         gap: CGFloat = 50.0,
         animateWhenFocused: Bool = false,
         fade: CGFloat = 10.0,
-        @ContentBuilder content: () -> Content
+        @ViewBuilder content: () -> Content
     ) {
         self.axis = axis
         self.resetType = resetType
@@ -359,7 +359,7 @@ extension Marquee {
 
 private extension View {
 
-    @ContentBuilder
+    @ViewBuilder
     func marqueeOffset(x: CGFloat, y: CGFloat) -> some View {
         modifier(_OffsetEffect(offset: CGSize(width: x, height: y)))
     }

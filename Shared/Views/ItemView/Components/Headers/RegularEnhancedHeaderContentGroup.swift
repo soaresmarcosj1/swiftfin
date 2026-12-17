@@ -83,7 +83,7 @@ extension ItemView {
                 return layoutDirection == .leftToRight ? offset : -offset
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var logo: some View {
                 ImageView(
                     provider.item.imageSource(
@@ -114,7 +114,7 @@ extension ItemView {
                 .accessibilityRemoveTraits(.isImage)
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var title: some View {
                 VStack(alignment: .leading) {
                     if let parentID = provider.item.parentRootID, let parentTitle = provider.item.parentTitle {
@@ -126,7 +126,7 @@ extension ItemView {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var overlay: some View {
                 VStack(alignment: .leading, spacing: viewLayout.value(standard: 5, large: 30)) {
                     title
@@ -136,7 +136,7 @@ extension ItemView {
                 .focusSection()
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var detailsRow: some View {
                 detailsLayout {
                     ItemView.ActionBar(provider: provider)
@@ -187,7 +187,7 @@ extension ItemView {
                 }
             }
 
-            @ContentBuilder
+            @ViewBuilder
             var body: some View {
                 if viewLayout.isLarge {
                     CinematicContentGroupContainer {

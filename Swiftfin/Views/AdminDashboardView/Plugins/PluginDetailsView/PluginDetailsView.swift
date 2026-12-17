@@ -18,7 +18,7 @@ struct PluginDetailsView: View {
     @ObservedObject
     var viewModel: PluginDetailsViewModel
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             ListTitleSection(

@@ -19,7 +19,7 @@ struct ContainerRelativeView<Content: View>: View {
 
     init(
         ratio: CGFloat,
-        @ContentBuilder content: () -> Content
+        @ViewBuilder content: () -> Content
     ) {
         self.content = content()
         self.ratio = CGSize(width: ratio, height: ratio)
@@ -27,13 +27,13 @@ struct ContainerRelativeView<Content: View>: View {
 
     init(
         ratio: CGSize = CGSize(width: 1, height: 1),
-        @ContentBuilder content: () -> Content
+        @ViewBuilder content: () -> Content
     ) {
         self.content = content()
         self.ratio = ratio
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         AlternateLayoutView {
             Color.clear
@@ -49,7 +49,7 @@ struct RelativeSystemImageView: View {
     let systemName: String
     var ratio: CGFloat = 0.5
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ContainerRelativeView(ratio: ratio) {
             Image(systemName: systemName)
@@ -64,7 +64,7 @@ struct SystemImageContentView: View {
     let systemName: String?
     var ratio: CGFloat = 0.3
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ContainerRelativeView(ratio: ratio) {
             Image(systemName: systemName ?? "circle")

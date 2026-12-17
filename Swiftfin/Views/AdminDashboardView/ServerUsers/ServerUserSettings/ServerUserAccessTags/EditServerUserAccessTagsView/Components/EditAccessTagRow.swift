@@ -25,7 +25,7 @@ extension EditServerUserAccessTagsView {
 
         // MARK: - Body
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(action: action) {
                 HStack {

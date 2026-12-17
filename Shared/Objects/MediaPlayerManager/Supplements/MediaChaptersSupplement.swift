@@ -40,7 +40,7 @@ struct MediaChaptersSupplement {
 
 extension MediaChaptersSupplement: VideoPlayerSupplement {
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ChapterOverlay(supplement: self)
     }
@@ -61,7 +61,7 @@ extension MediaChaptersSupplement: VideoPlayerSupplement {
             mediaSession.setPlaybackRequestStatus(status: .playing)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             VideoPlayer.PosterCollectionView(
                 data: supplement.chapters,

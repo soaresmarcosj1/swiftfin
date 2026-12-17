@@ -26,7 +26,7 @@ extension VideoPlayer.PlaybackControls {
         @Router
         private var router
 
-        @ContentBuilder
+        @ViewBuilder
         private var closeButton: some View {
             Button {
                 if viewState.isPresentingSupplement {
@@ -46,7 +46,7 @@ extension VideoPlayer.PlaybackControls {
             .frame(width: viewLayout.toolbarButtonSize, height: viewLayout.toolbarButtonSize)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var content: some View {
             HStack(alignment: viewLayout.value(standard: .center, large: .bottom)) {
                 if !viewLayout.isLarge {
@@ -63,7 +63,7 @@ extension VideoPlayer.PlaybackControls {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             content
                 .font(.system(size: viewLayout.isLarge ? 30 : 24, weight: .semibold))
@@ -98,7 +98,7 @@ extension VideoPlayer.PlaybackControls.Toolbar {
             return (title: item.displayTitle, subtitle: nil)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func _subtitle(_ subtitle: String) -> some View {
             Text(subtitle)
                 .font(viewLayout.value(standard: .subheadline, large: .caption))
@@ -107,7 +107,7 @@ extension VideoPlayer.PlaybackControls.Toolbar {
                 .trackingSize($subtitleContentSize)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var standardView: some View {
             Text(_titleSubtitle.title)
                 .fontWeight(.semibold)
@@ -123,7 +123,7 @@ extension VideoPlayer.PlaybackControls.Toolbar {
                 .accessibilityElement(children: .combine)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var largeView: some View {
             VStack(alignment: .leading) {
                 if let subtitle = _titleSubtitle.subtitle {

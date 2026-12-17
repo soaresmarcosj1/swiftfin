@@ -22,7 +22,7 @@ extension ItemSubtitleSearchView {
         let subtitle: RemoteSubtitleInfo
         let action: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(action: action) {
                 HStack {

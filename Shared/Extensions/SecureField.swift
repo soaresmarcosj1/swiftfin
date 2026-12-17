@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-@ContentBuilder
+@ViewBuilder
 @MainActor
 func SecureField(
     _ title: String,

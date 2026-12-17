@@ -42,7 +42,7 @@ struct ProgressIndicator: View {
         progress.isFinite ? clamp(progress, min: 0, max: 1) : 0
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var progressBar: some View {
         ProgressView(value: normalizedProgress)
             .progressViewStyle(.playback)
@@ -53,7 +53,7 @@ struct ProgressIndicator: View {
             .accessibilityHidden(true)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var compactProgressBar: some View {
         Rectangle()
             .fill(theme.accentColor)
@@ -63,7 +63,7 @@ struct ProgressIndicator: View {
             .accessibilityHidden(true)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var runtime: some View {
         Text(title)
             .font(.system(.footnote, design: .rounded, weight: .semibold))
@@ -78,14 +78,14 @@ struct ProgressIndicator: View {
             }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var indicatorTrack: some View {
         Quadrant(.bottomTrailing, isFloating: true) {
             indicators
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func landscapeView(showsIndicators: Bool) -> some View {
         VStack(spacing: inset) {
             HStack(spacing: inset) {
@@ -103,7 +103,7 @@ struct ProgressIndicator: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func compactView(showsIndicators: Bool) -> some View {
         VStack(alignment: .trailing, spacing: inset) {
             if showsIndicators {
@@ -116,7 +116,7 @@ struct ProgressIndicator: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Group {
             if posterDisplayType == .landscape {

@@ -38,7 +38,7 @@ struct UserButton: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Button(action: action) {
             labelView
@@ -60,7 +60,7 @@ struct UserButton: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var labelView: some View {
         // tvOS breaks HoverEffects when using a VStack
         if viewLayout.isLarge {
@@ -76,7 +76,7 @@ struct UserButton: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var imageView: some View {
         image
             .hoverEffect(.highlight)
@@ -96,7 +96,7 @@ struct UserButton: View {
             }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var titleView: some View {
         Text(title)
             .font(.headline)

@@ -20,7 +20,7 @@ extension VideoPlayer.PlaybackControls.Toolbar.ActionButtons {
         @Environment(MediaSession.self)
         private var mediaSession
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button {
                 viewState.presentGuestSupplement(PlaybackAdjustmentSupplement.audioOffset)

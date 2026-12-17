@@ -21,7 +21,7 @@ struct MediaSegmentSettingsView: View {
     @Default(.VideoPlayer.mediaSegments)
     private var configuration
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         let showsSkipDelay = configuration.actions.values.contains(.skip)
 

@@ -13,7 +13,7 @@ struct SettingsBarButton: View {
     let userSession: UserSession
     let action: () -> Void
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Button(action: action) {
             AlternateLayoutView {

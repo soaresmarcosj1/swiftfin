@@ -113,10 +113,10 @@ extension VideoPlayer {
 
         let videoSize: () -> CGSize
 
-        @ContentBuilder
+        @ViewBuilder
         let content: (VideoLayout) -> Content
 
-        @ContentBuilder
+        @ViewBuilder
         private var viewport: some View {
             GeometryReader { viewport in
                 content(VideoLayout(
@@ -135,7 +135,7 @@ extension VideoPlayer {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             #if os(iOS)
             NotchReader { notchMeasurement in

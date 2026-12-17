@@ -17,7 +17,7 @@ struct ListTitleSection: View {
     private let learnMoreAction: (() -> Void)?
     private let title: Text
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Section {
             VStack(alignment: .center, spacing: 10) {
@@ -82,7 +82,7 @@ struct InsetGroupedListHeader<Content: View>: View {
     private let learnMoreAction: (() -> Void)?
     private let title: Text?
 
-    @ContentBuilder
+    @ViewBuilder
     private var header: some View {
         Button {
             learnMoreAction?()
@@ -111,7 +111,7 @@ struct InsetGroupedListHeader<Content: View>: View {
         .foregroundStyle(.primary, .secondary)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 16)
@@ -139,7 +139,7 @@ extension InsetGroupedListHeader {
         _ title: some WithText,
         description: some WithText? = nil,
         learnMoreAction: (() -> Void)? = nil,
-        @ContentBuilder content: @escaping () -> Content
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self.init(
             content: content(),

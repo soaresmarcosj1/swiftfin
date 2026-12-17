@@ -42,7 +42,7 @@ struct AboutItemGroup: ContentGroup {
                 title: String,
                 subtitle: String? = nil,
                 action: @escaping () -> Void,
-                @ContentBuilder content: () -> Content
+                @ViewBuilder content: () -> Content
             ) {
                 self.title = title
                 self.subtitle = subtitle
@@ -50,7 +50,7 @@ struct AboutItemGroup: ContentGroup {
                 self.content = content()
             }
 
-            @ContentBuilder
+            @ViewBuilder
             var body: some View {
                 Button(action: action) {
                     VStack(alignment: .leading) {
@@ -90,7 +90,7 @@ struct AboutItemGroup: ContentGroup {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var descriptionCard: some View {
             let tagline = item.firstTagline
             let overview = $item.overview?.plainText
@@ -112,7 +112,7 @@ struct AboutItemGroup: ContentGroup {
             .aspectRatio(cardAspectRatio, contentMode: .fit)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func mediaSourceCard(for mediaSource: MediaSourceInfo, hasMultipleSources: Bool) -> some View {
             let subtitle = hasMultipleSources ? mediaSource.displayTitle : nil
 
@@ -135,7 +135,7 @@ struct AboutItemGroup: ContentGroup {
             .aspectRatio(cardAspectRatio, contentMode: .fit)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func ratingsCard(criticRating: Float, communityRating: Float) -> some View {
             AboutCard(
                 title: L10n.ratings,
@@ -184,7 +184,7 @@ struct AboutItemGroup: ContentGroup {
 
         private let cardAspectRatio: CGFloat = 1.77
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ContentGroupSection {
                 ScrollView(.horizontal) {
