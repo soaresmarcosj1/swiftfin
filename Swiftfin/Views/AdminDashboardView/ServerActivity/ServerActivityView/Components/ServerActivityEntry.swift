@@ -18,7 +18,7 @@ extension ServerActivityView {
 
         let action: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         private var userImage: some View {
             if let user = viewModel.user, let userSession = viewModel.userSession {
                 UserProfileImage(
@@ -45,7 +45,7 @@ extension ServerActivityView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var rowContent: some View {
             HStack {
                 VStack(alignment: .leading) {
@@ -88,7 +88,7 @@ extension ServerActivityView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ListRow {
                 userImage

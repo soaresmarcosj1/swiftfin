@@ -39,7 +39,7 @@ extension EPGDateBar {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(action: action) {
                 Text(title)

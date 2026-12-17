@@ -28,7 +28,7 @@ struct ItemSubtitleUploadView: View {
     @State
     private var selectedFile: URL?
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form {
             Section(L10n.options) {

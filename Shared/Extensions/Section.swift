@@ -13,7 +13,7 @@ extension Section where Parent == Text, Footer == Text, Content: View {
     init(
         _ header: String,
         footer: String,
-        @ContentBuilder content: @escaping () -> Content
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self.init(content: content) {
             Text(header)
@@ -25,11 +25,11 @@ extension Section where Parent == Text, Footer == Text, Content: View {
 
 // MARK: - Section Overloads
 
-@ContentBuilder
+@ViewBuilder
 @MainActor
 func Section(
     _ title: String,
-    @ContentBuilder content: @escaping () -> some View,
+    @ViewBuilder content: @escaping () -> some View,
     @LabeledContentBuilder learnMore: @escaping () -> AnyView
 ) -> some View {
     Section(
@@ -40,12 +40,12 @@ func Section(
     )
 }
 
-@ContentBuilder
+@ViewBuilder
 @MainActor
 func Section(
     _ title: String,
     footer: String,
-    @ContentBuilder content: @escaping () -> some View,
+    @ViewBuilder content: @escaping () -> some View,
     @LabeledContentBuilder learnMore: @escaping () -> AnyView
 ) -> some View {
     Section(
@@ -56,12 +56,12 @@ func Section(
     )
 }
 
-@ContentBuilder
+@ViewBuilder
 @MainActor
 func Section(
     _ title: String,
-    @ContentBuilder content: @escaping () -> some View,
-    @ContentBuilder footer: @escaping () -> some View,
+    @ViewBuilder content: @escaping () -> some View,
+    @ViewBuilder footer: @escaping () -> some View,
     @LabeledContentBuilder learnMore: @escaping () -> AnyView
 ) -> some View {
     PresentationContent {
@@ -109,7 +109,7 @@ private struct LearnMoreButton: View {
         self.title = title
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Button(L10n.learnMore + .ellipsis) {
             isPresented = true

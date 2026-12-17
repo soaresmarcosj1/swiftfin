@@ -33,19 +33,19 @@ struct VideoPlayerControlsLayout<
     @State
     private var progressHeight: CGFloat = 0
 
-    @ContentBuilder
+    @ViewBuilder
     var toolbar: Toolbar
-    @ContentBuilder
+    @ViewBuilder
     var buttons: Buttons
-    @ContentBuilder
+    @ViewBuilder
     var progress: Progress
-    @ContentBuilder
+    @ViewBuilder
     var progressBackground: ProgressBackground
-    @ContentBuilder
+    @ViewBuilder
     var actions: Actions
-    @ContentBuilder
+    @ViewBuilder
     var supplements: Supplements
-    @ContentBuilder
+    @ViewBuilder
     var toast: Toast
 
     private var contentInsets: EdgeInsets {
@@ -67,7 +67,7 @@ struct VideoPlayerControlsLayout<
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         SafeRegion(Region.self, systemInsets: .forwarded(contentInsets)) {
             SafeRegionItem(Region.self, alignment: .bottom, clipsContent: false) {

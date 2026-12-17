@@ -18,7 +18,7 @@ extension ServerUserPermissionsView {
 
         // MARK: - Body
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Section(L10n.remoteConnections) {
                 Toggle(
@@ -54,7 +54,7 @@ extension ServerUserPermissionsView {
 
         // MARK: - Create Bitrate Input
 
-        @ContentBuilder
+        @ViewBuilder
         private func MaxBitrateInput() -> some View {
             let bitrateBinding = $policy.remoteClientBitrateLimit
                 .coalesce(0)

@@ -18,7 +18,7 @@ extension VideoPlayer {
         @Environment(ViewState.self)
         private var viewState
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ViewThatFits(in: .horizontal) {
                 buttons(axis: .horizontal)
@@ -47,7 +47,7 @@ extension VideoPlayer {
             #endif
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func buttons(axis: Axis) -> some View {
             let layout = axis == .horizontal
                 ? AnyLayout(HStackLayout(spacing: viewLayout.isLarge ? 24 : 12))
@@ -74,7 +74,7 @@ extension VideoPlayer {
 
         let action: VideoPlayerOverlayAction
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             let offset = dismissalOffset ?? dragOffset
 
@@ -132,7 +132,7 @@ extension VideoPlayer {
         @Environment(\.accessibilityReduceMotion)
         private var reduceMotion
 
-        @ContentBuilder
+        @ViewBuilder
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .font(.headline)

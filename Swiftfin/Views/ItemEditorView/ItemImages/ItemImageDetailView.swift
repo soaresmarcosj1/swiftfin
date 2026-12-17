@@ -28,7 +28,7 @@ struct ItemImageDetailView: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             Section {

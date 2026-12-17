@@ -18,7 +18,7 @@ extension PluginsView {
         @Router
         private var router
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ListRow {
                 PosterImage(

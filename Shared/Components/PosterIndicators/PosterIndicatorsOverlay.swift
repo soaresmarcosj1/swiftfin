@@ -89,7 +89,7 @@ struct PosterIndicatorsOverlay: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         VStack(spacing: 0) {
             ZStack {
@@ -136,7 +136,7 @@ struct PosterSelectionOverlay: View {
     @Environment(\.isSelected)
     private var isSelected
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if isSelected {
             ContainerRelativeShape()

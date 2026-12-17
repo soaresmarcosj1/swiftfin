@@ -23,7 +23,7 @@ struct ServerActivityDetailsView: View {
 
     // MARK: - Body
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             // Item (If Available)

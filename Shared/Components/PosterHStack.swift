@@ -37,7 +37,7 @@ struct PosterHStack<
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         CollectionHStack(
             uniqueElements: elements,

@@ -19,7 +19,7 @@ extension ItemView {
         @SharedBaseItem
         var item: BaseItemDto
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             let firstTagline = item.firstTagline
             let overview = $item.overview?.plainText

@@ -27,7 +27,7 @@ extension VideoPlayer {
             viewState.isScrubbing
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var supplementContent: some View {
             VideoPlayer.UIContainerViewController.SupplementContainerView()
                 .frame(height: viewState.supplementHeight)
@@ -40,7 +40,7 @@ extension VideoPlayer {
 
         // MARK: body
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             VideoPlayerControlsLayout(
                 systemInsets: viewState.systemInsets,

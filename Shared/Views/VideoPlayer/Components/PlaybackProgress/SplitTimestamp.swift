@@ -60,7 +60,7 @@ extension VideoPlayer.PlaybackControls {
             viewState.scrubbedSeconds
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var playbackStatusIndicator: some View {
             if mediaSession.activity == .loading || mediaSession.playbackState.isBuffering {
                 ProgressView()
@@ -80,8 +80,8 @@ extension VideoPlayer.PlaybackControls {
             }
         }
 
-        @ContentBuilder
-        private func timestampLabel(alignment: Alignment, @ContentBuilder content: @escaping (Bool) -> some View) -> some View {
+        @ViewBuilder
+        private func timestampLabel(alignment: Alignment, @ViewBuilder content: @escaping (Bool) -> some View) -> some View {
             AlternateLayoutView(alignment: alignment) {
                 content(isScrubbing)
             } content: {
@@ -90,7 +90,7 @@ extension VideoPlayer.PlaybackControls {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func leadingTimestamp(includesDetail: Bool) -> some View {
             HStack(spacing: 2) {
                 Text(scrubbedSeconds, format: .runtime)
@@ -109,7 +109,7 @@ extension VideoPlayer.PlaybackControls {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func trailingTimestamp(includesDetail: Bool) -> some View {
             HStack(spacing: 2) {
                 if includesDetail {
@@ -158,7 +158,7 @@ extension VideoPlayer.PlaybackControls {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var standardView: some View {
             HStack {
                 Button {
@@ -199,7 +199,7 @@ extension VideoPlayer.PlaybackControls {
             .foregroundStyle(isScrubbing ? .primary : .secondary, .secondary)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var largeView: some View {
             ZStack {
                 if let runtime = mediaSession.item.runtime {

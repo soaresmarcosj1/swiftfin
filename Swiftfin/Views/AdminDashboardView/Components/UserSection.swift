@@ -22,7 +22,7 @@ extension AdminDashboardView {
         let lastActivityDate: Date?
         let action: (() -> Void)?
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Section(L10n.user) {
                 if let action {

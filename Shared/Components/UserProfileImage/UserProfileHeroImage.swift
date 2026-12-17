@@ -30,7 +30,7 @@ struct UserProfileHeroImage: View {
     let onUpdate: () -> Void
     let onDelete: () -> Void
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Section {
             VStack(alignment: .center) {

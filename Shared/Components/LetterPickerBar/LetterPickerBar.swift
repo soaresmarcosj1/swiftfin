@@ -93,7 +93,7 @@ struct LetterPickerBar: PresentationView {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var letterBar: some View {
         VStack(spacing: viewLayout.value(standard: 0, large: dimension * 0.1)) {
             ForEach(rows) { row in
@@ -129,7 +129,7 @@ struct LetterPickerBar: PresentationView {
         .font(viewLayout.value(standard: .footnote, large: .system(size: 22, weight: .semibold)))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var standardView: some View {
         letterBar
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -176,7 +176,7 @@ struct LetterPickerBar: PresentationView {
             .preference(key: LetterPickerActiveLetterKey.self, value: activeLetter)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var largeView: some View {
         letterBar
             .scrollIfLargerThanContainer()

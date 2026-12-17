@@ -15,7 +15,7 @@ extension Stepper {
         value: Binding<V>,
         in range: ClosedRange<V>,
         step: V.Stride = 1,
-        @ContentBuilder label: @escaping () -> Label
+        @ViewBuilder label: @escaping () -> Label
     ) {
         self.init(value: value, in: range, step: step, label: label)
     }

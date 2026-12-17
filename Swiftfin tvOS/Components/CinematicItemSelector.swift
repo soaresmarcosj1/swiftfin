@@ -30,7 +30,7 @@ struct CinematicItemSelector<Item: Poster, TopContent: View>: View {
     init(
         items: [Item],
         action: @escaping (Item) -> Void,
-        @ContentBuilder topContent: @escaping (Item) -> TopContent
+        @ViewBuilder topContent: @escaping (Item) -> TopContent
     ) {
         self.items = items
         self.action = action
@@ -55,7 +55,7 @@ struct CinematicItemSelector<Item: Poster, TopContent: View>: View {
         selectedPoster = focusedPoster
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         CinematicContentGroupContainer {
             VStack(alignment: .leading, spacing: 10) {

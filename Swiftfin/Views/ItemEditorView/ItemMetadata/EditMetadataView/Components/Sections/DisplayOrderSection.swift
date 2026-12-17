@@ -19,7 +19,7 @@ extension EditMetadataView {
 
         let itemType: BaseItemKind
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Section(L10n.displayOrder) {
                 switch itemType {

@@ -26,7 +26,7 @@ extension SessionViewModel: @MainActor LibraryElement {
         .default
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(
         libraryStyle: LibraryStyle,
         action: (() -> Void)?
@@ -58,7 +58,7 @@ private struct SessionGridElement: View {
     let displayType: PosterDisplayType
     let action: (() -> Void)?
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         PosterButton(
             item: viewModel.session,

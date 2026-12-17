@@ -29,7 +29,7 @@ struct HorizontalLabelStyle: LabelStyle {
 
     var iconEdge: HorizontalEdge
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: CapsuleButtonStyle.CapsuleControlMetrics(controlSize, layout: viewLayout).labelSpacing) {
             if iconEdge == .leading {

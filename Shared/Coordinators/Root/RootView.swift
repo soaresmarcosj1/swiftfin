@@ -13,7 +13,7 @@ struct RootView: View {
     @StateObject
     private var rootCoordinator: RootCoordinator = .init()
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch rootCoordinator.state {
@@ -35,7 +35,7 @@ struct RootView: View {
 
 private struct RootContainerModifier: ViewModifier {
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         Group {
             #if os(iOS)

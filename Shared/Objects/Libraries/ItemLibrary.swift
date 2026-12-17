@@ -95,7 +95,7 @@ struct ItemLibrary: MediaLibrary, SearchablePagingLibrary, WithRandomElementLibr
 
     func makeLibraryBody(
         viewModel: PagingLibraryViewModel<Self>,
-        @ContentBuilder content: @escaping () -> some View
+        @ViewBuilder content: @escaping () -> some View
     ) -> AnyView {
         ItemLibraryBody(
             filterViewModel: filterViewModel,
@@ -327,14 +327,14 @@ private struct ItemLibraryBody<Content: View>: View {
     init(
         filterViewModel: FilterViewModel,
         viewModel: PagingLibraryViewModel<ItemLibrary>,
-        @ContentBuilder content: () -> Content
+        @ViewBuilder content: () -> Content
     ) {
         self.filterViewModel = filterViewModel
         self.viewModel = viewModel
         self.content = content()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         content
             .onFirstAppear {

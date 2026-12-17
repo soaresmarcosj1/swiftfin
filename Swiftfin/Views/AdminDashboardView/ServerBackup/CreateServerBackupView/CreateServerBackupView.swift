@@ -30,7 +30,7 @@ struct CreateServerBackupView: View {
             .contains(true)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form {
             Section {

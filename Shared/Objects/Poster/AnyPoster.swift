@@ -92,19 +92,19 @@ struct AnyPoster: Poster {
         _poster.posterAccessibility(configuration: configuration)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterLabel: some View {
         _poster.posterLabel
             .eraseToAnyView()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterContextMenu: some View {
         _poster.posterContextMenu
             .eraseToAnyView()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func posterOverlay(for displayType: PosterDisplayType) -> some View {
         _poster.posterOverlay(for: displayType)
             .eraseToAnyView()
@@ -125,7 +125,7 @@ struct AnyPoster: Poster {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func transform(image: Image, displayType: PosterDisplayType) -> some View {
         _poster.transform(image: image, displayType: displayType)
             .eraseToAnyView()

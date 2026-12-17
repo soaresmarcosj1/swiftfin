@@ -10,12 +10,12 @@ import SwiftUI
 
 extension AnyView: PresentationView {
 
-    @ContentBuilder
+    @ViewBuilder
     var standardView: some View {
         self
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var largeView: some View {
         self
     }

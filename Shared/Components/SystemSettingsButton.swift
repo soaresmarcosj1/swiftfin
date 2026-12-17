@@ -16,7 +16,7 @@ struct SystemSettingsButton: View {
     let title: String
     let destination: SystemSettings
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ChevronButton(title, external: true) {
             Task {

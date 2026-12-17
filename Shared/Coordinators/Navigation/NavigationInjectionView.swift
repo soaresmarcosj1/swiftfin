@@ -33,13 +33,13 @@ struct NavigationInjectionView: View {
 
     init(
         coordinator: @autoclosure @escaping () -> NavigationCoordinator,
-        @ContentBuilder content: @escaping () -> some View
+        @ViewBuilder content: @escaping () -> some View
     ) {
         _coordinator = StateObject(wrappedValue: coordinator())
         self.content = AnyView(content())
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         NavigationStack(path: $coordinator.path) {
             content

@@ -27,7 +27,7 @@ struct ParentalRatingPicker: View {
         viewModel.elements.first(property: \.name, equalTo: selection.wrappedValue)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var picker: some View {
         Picker(
             title,
@@ -39,7 +39,7 @@ struct ParentalRatingPicker: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Group {
             #if os(tvOS)

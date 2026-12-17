@@ -13,7 +13,7 @@ struct MediaStreamInfoView: View {
 
     let mediaStream: MediaStream
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form {
             Section(L10n.details) {

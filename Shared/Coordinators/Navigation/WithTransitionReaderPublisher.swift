@@ -19,11 +19,11 @@ struct WithTransitionReaderPublisher<Content: View>: View {
 
     let content: Content
 
-    init(@ContentBuilder content: @escaping () -> Content) {
+    init(@ViewBuilder content: @escaping () -> Content) {
         self.content = content()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         content
             .environment(\.transitionReader, publishedBox.value)

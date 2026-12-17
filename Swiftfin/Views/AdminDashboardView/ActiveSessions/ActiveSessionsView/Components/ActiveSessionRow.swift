@@ -37,7 +37,7 @@ extension ActiveSessionsView {
             session.nowPlayingItem != nil && session.playState != nil
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var rowLeading: some View {
             PosterImage(
                 item: session,
@@ -55,7 +55,7 @@ extension ActiveSessionsView {
             .frame(width: posterDisplayType == .landscape ? 110 : 60)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func activeSessionDetails(_ nowPlayingItem: BaseItemDto, playState: PlayerStateInfo) -> some View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(session.userName ?? L10n.unknown)
@@ -76,7 +76,7 @@ extension ActiveSessionsView {
             .font(.subheadline)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var idleSessionDetails: some View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(session.userName ?? L10n.unknown)
@@ -102,7 +102,7 @@ extension ActiveSessionsView {
             .font(.subheadline)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ListRow(insets: .init(vertical: 8, horizontal: viewLayout.edgePadding)) {
                 rowLeading

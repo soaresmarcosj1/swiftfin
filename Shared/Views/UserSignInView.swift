@@ -119,7 +119,7 @@ struct UserSignInView: View {
 
     // MARK: - Sign In Section
 
-    @ContentBuilder
+    @ViewBuilder
     private var signInSection: some View {
         Section {
             TextField(L10n.username, text: $username)
@@ -248,7 +248,7 @@ struct UserSignInView: View {
 
     // MARK: - Public Users Section
 
-    @ContentBuilder
+    @ViewBuilder
     private var publicUsersSection: some View {
         Section(L10n.publicUsers) {
             if viewModel.publicUsers.isEmpty {
@@ -303,7 +303,7 @@ struct UserSignInView: View {
         .disabled(viewModel.state == .signingIn)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         #if os(iOS)
         List {
@@ -342,7 +342,7 @@ struct UserSignInView: View {
 
     // MARK: - Body
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         contentView
             .navigationTitle(L10n.signIn.localizedCapitalized)

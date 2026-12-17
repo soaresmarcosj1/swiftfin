@@ -22,7 +22,7 @@ protocol ContentGroup<ViewModel>: Identifiable {
     var viewModel: ViewModel { get }
     var _shouldBeResolved: Bool { get }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(with viewModel: ViewModel) -> Body
 }
 

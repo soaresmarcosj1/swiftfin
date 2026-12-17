@@ -13,7 +13,7 @@ import SwiftUI
 
 struct GestureView: View {
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         GestureViewRepresentable()
             .accessibilityHidden(true)

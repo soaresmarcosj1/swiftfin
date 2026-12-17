@@ -13,10 +13,10 @@ protocol PresentationView: View {
     associatedtype StandardBody: View
     associatedtype LargeBody: View
 
-    @ContentBuilder
+    @ViewBuilder
     @MainActor
     var standardView: Self.StandardBody { get }
-    @ContentBuilder
+    @ViewBuilder
     @MainActor
     var largeView: Self.LargeBody { get }
 }
@@ -24,7 +24,7 @@ protocol PresentationView: View {
 @MainActor
 extension PresentationView {
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         PresentationContent { self.standardView } largeView: { self.largeView }
     }
@@ -38,14 +38,14 @@ struct PresentationContent<StandardBody: View, LargeBody: View>: View {
     private let largeView: () -> LargeBody
 
     init(
-        @ContentBuilder standardView: @escaping () -> StandardBody,
-        @ContentBuilder largeView: @escaping () -> LargeBody
+        @ViewBuilder standardView: @escaping () -> StandardBody,
+        @ViewBuilder largeView: @escaping () -> LargeBody
     ) {
         self.standardView = standardView
         self.largeView = largeView
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if ViewLayout.Presentation.current == .large {
             largeView()

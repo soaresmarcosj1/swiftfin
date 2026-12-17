@@ -38,7 +38,7 @@ struct AddItemElementView<Editor: ItemComponentEditor>: View {
         input.name.isNotEmpty && !alreadyOnItem
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             ItemElementSearchView(

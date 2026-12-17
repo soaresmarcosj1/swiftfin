@@ -14,12 +14,12 @@ import SwiftUI
 extension View {
 
     /// - Important: This does nothing on iOS.
-    @ContentBuilder
+    @ViewBuilder
     func focusSection() -> some View {
         self
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func navigationBarFilterDrawer(
         viewModel: FilterViewModel,
         types: [ItemFilterType]
@@ -32,7 +32,7 @@ extension View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func navigationBarCloseButton(
         disabled: Bool = false,
         _ action: @escaping () -> Void
@@ -45,11 +45,11 @@ extension View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func navigationBarMenuButton(
         isLoading: Bool = false,
         isHidden: Bool = false,
-        @ContentBuilder
+        @ViewBuilder
         _ items: @escaping () -> some View
     ) -> some View {
         modifier(
@@ -61,7 +61,7 @@ extension View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func listRowCornerRadius(_ radius: CGFloat) -> some View {
         introspect(.listCell, on: .iOS(.v18...)) { cell in
             if #available(iOS 26, *) {
@@ -73,7 +73,7 @@ extension View {
     }
 
     /// Photo Picker with cropping after selection
-    @ContentBuilder
+    @ViewBuilder
     func photoPicker(
         isPresented: Binding<Bool>,
         isSaving: Bool,

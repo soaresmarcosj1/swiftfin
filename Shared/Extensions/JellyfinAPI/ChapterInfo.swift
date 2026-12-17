@@ -65,7 +65,7 @@ extension ChapterInfo {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var posterLabel: some View {
             ChapterPosterLabel(chapter: self)
         }
@@ -79,12 +79,12 @@ extension ChapterInfo {
             )
         }
 
-        @ContentBuilder
+        @ViewBuilder
         func posterOverlay(for displayType: PosterDisplayType) -> some View {
             PosterSelectionOverlay()
         }
 
-        @ContentBuilder
+        @ViewBuilder
         func transform(image: Image, displayType: PosterDisplayType) -> some View {
             ZStack {
                 Color.black
@@ -106,7 +106,7 @@ private struct ChapterPosterLabel: View {
 
     let chapter: ChapterInfo.FullInfo
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(chapter.chapterInfo.displayTitle)

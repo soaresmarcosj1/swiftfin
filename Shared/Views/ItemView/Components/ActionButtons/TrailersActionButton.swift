@@ -85,7 +85,7 @@ extension ItemActionButtons {
             #endif
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Menu(
                 ItemActionButton.trailers.displayTitle,

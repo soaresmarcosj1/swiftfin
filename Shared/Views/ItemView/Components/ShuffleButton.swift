@@ -16,7 +16,7 @@ struct ShuffleButton: View {
 
     let item: BaseItemDto
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if item.canShuffle {
             Button(ItemActionButton.shuffle.displayTitle, systemImage: ItemActionButton.shuffle.systemImage) {

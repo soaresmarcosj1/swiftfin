@@ -11,21 +11,21 @@ import SwiftUI
 extension View {
 
     #if os(iOS)
-    @ContentBuilder
+    @ViewBuilder
     func keyCommands(@ArrayBuilder<KeyCommandAction> _ commands: () -> [KeyCommandAction]) -> some View {
         preference(key: KeyCommandsPreferenceKey.self, value: commands())
     }
     #endif
 
     #if os(tvOS)
-    @ContentBuilder
+    @ViewBuilder
     func pressCommands(@ArrayBuilder<PressCommandAction> _ commands: () -> [PressCommandAction]) -> some View {
         preference(key: PressCommandsPreferenceKey.self, value: commands())
     }
     #endif
 
     /// - Important: This does nothing on tvOS.
-    @ContentBuilder
+    @ViewBuilder
     func supportedOrientations(_ supportedOrientations: UIInterfaceOrientationMask) -> some View {
         #if os(tvOS)
         self

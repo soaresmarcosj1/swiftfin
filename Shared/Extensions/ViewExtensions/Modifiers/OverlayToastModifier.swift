@@ -37,7 +37,7 @@ struct OverlayToastModifier: ViewModifier {
         self._toastProxy = StateObject(wrappedValue: proxy)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         ZStack(alignment: .top) {
             content
@@ -66,7 +66,7 @@ struct OverlayToastContent: View {
     @EnvironmentObject
     private var proxy: ToastProxy
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         #if os(tvOS)
         content
@@ -80,7 +80,7 @@ struct OverlayToastContent: View {
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var content: some View {
         HStack {
             if let systemName = proxy.systemName {
@@ -123,7 +123,7 @@ struct OverlayToastContent: View {
 
     private struct ToastButtonStyle: ButtonStyle {
 
-        @ContentBuilder
+        @ViewBuilder
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .scaleEffect(configuration.isPressed ? 0.92 : 1)

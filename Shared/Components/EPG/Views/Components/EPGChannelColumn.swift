@@ -24,7 +24,7 @@ struct EPGChannelColumn: View {
     let viewModel: EPGViewModel
     let action: (BaseItemDto) -> Void
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         let layout = EPGLayout(viewLayout: viewLayout)
 

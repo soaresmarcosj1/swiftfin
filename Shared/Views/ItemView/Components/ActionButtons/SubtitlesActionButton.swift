@@ -26,7 +26,7 @@ extension ItemActionButtons {
             #endif
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(
                 ItemActionButton.subtitles.displayTitle,

@@ -17,13 +17,13 @@ struct EPGLoadableView<Content: View>: View {
 
     init(
         viewModel: EPGViewModel,
-        @ContentBuilder content: () -> Content
+        @ViewBuilder content: () -> Content
     ) {
         self.content = content()
         self.viewModel = viewModel
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         switch viewModel.state {
         case .initial, .refreshing:
@@ -84,7 +84,7 @@ struct EPGContentView: View {
         return "\(start.formatted(date: .omitted, time: .shortened)) \(String.bullet) \(program.displayTitle)"
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         AlternateLayoutView {
             Color.clear

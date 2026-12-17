@@ -41,22 +41,22 @@ extension ItemEntry: @MainActor Poster {
         snapshot.imageSources(for: displayType, environment: environment)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func transform(image: Image, displayType: PosterDisplayType) -> some View {
         snapshot.transform(image: image, displayType: displayType)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterLabel: some View {
         snapshot.posterLabel
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterContextMenu: some View {
         snapshot.posterContextMenu
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func posterOverlay(for displayType: PosterDisplayType) -> some View {
         snapshot.posterOverlay(for: displayType)
     }

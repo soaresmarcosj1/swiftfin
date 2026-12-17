@@ -60,7 +60,7 @@ struct SelectorView<Element: Hashable, Label: View>: View {
         self.type = .single
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List(sources, id: \.hashValue) { element in
             Button {

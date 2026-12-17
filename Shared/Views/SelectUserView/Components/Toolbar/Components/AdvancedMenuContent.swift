@@ -24,7 +24,7 @@ extension SelectUserView {
         let hasUsers: Bool
         let isEditing: Binding<Bool>
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             if hasUsers {
                 Toggle(

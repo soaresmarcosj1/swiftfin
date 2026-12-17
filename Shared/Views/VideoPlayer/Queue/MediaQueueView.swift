@@ -25,7 +25,7 @@ struct MediaQueueView: @MainActor VideoPlayerSupplement {
         L10n.queue
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var itemsView: some View {
         if queue.items.isNotEmpty {
             VideoPlayer.PosterCollectionView(
@@ -59,7 +59,7 @@ struct MediaQueueView: @MainActor VideoPlayerSupplement {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         switch queue.state {
         case .content:

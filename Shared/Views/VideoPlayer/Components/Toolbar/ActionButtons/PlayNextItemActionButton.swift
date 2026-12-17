@@ -15,7 +15,7 @@ extension VideoPlayer.PlaybackControls.Toolbar.ActionButtons {
         @Environment(MediaSession.self)
         private var mediaSession
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             if let queue = mediaSession.queue {
                 _PlayNextItem(queue: queue)
@@ -30,7 +30,7 @@ extension VideoPlayer.PlaybackControls.Toolbar.ActionButtons {
 
         let queue: any MediaPlayerQueue
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(
                 L10n.playNextItem,

@@ -35,7 +35,7 @@ extension SeriesEpisodeContentGroup {
             router.route(to: .library(library: season.library))
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func singleSeasonButton(
             _ season: PagingLibraryViewModel<EpisodeLibrary>
         ) -> some View {
@@ -59,7 +59,7 @@ extension SeriesEpisodeContentGroup {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var largeView: some View {
             ScrollView(.horizontal) {
                 SelectionTrack(
@@ -104,7 +104,7 @@ extension SeriesEpisodeContentGroup {
             selection = seasonID
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var standardView: some View {
             if seasons.count == 1, let season = seasons.first {
                 singleSeasonButton(season)

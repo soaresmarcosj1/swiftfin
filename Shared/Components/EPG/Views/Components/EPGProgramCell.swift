@@ -73,7 +73,7 @@ struct EPGProgramCell: View {
             .eraseToAnyPublisher()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Button(action: action) {
             StickyProgramContentLayout(

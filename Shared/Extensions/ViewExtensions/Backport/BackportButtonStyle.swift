@@ -15,7 +15,7 @@ protocol BackportButtonStyle {
 
     typealias Configuration = PrimitiveButtonStyleConfiguration
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> Body
 }
 
@@ -23,7 +23,7 @@ struct BackportPrimitiveButtonStyle<Style: BackportButtonStyle>: PrimitiveButton
 
     let style: Style
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         style.makeBody(configuration: configuration)
     }

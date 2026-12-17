@@ -54,12 +54,12 @@ struct ViewContextContains: DynamicProperty {
 
 extension View {
 
-    @ContentBuilder
+    @ViewBuilder
     func withViewContext(_ context: ViewContext) -> some View {
         modifier(InsertingViewContextModifier(insertingContext: context))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func removingViewContext(_ context: ViewContext) -> some View {
         modifier(RemovingViewContextModifier(removingContext: context))
     }
@@ -72,7 +72,7 @@ private struct InsertingViewContextModifier: ViewModifier {
 
     let insertingContext: ViewContext
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content.environment(\.viewContext, environmentContext.inserting(insertingContext))
     }
@@ -85,7 +85,7 @@ private struct RemovingViewContextModifier: ViewModifier {
 
     let removingContext: ViewContext
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content.environment(\.viewContext, environmentContext.removing(removingContext))
     }

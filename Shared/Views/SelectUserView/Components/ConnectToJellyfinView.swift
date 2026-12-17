@@ -21,7 +21,7 @@ extension SelectUserView {
         @Router
         private var router
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             #if os(iOS)
             ScrollView {
@@ -37,7 +37,7 @@ extension SelectUserView {
             #endif
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var content: some View {
             VStack {
                 Text(L10n.connectToJellyfinServerStart)

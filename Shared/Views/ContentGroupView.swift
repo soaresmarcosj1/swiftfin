@@ -43,7 +43,7 @@ struct ContentGroupView<Provider: ContentGroupProvider>: View {
         _viewModel = State(initialValue: ContentGroupViewModel(provider: provider))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         ScrollViewReader { proxy in
             ScrollView {
@@ -86,7 +86,7 @@ struct ContentGroupView<Provider: ContentGroupProvider>: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var groupContent: some View {
         ZStack {
             switch viewModel.state {
@@ -121,7 +121,7 @@ struct ContentGroupView<Provider: ContentGroupProvider>: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Group {
             #if os(tvOS)

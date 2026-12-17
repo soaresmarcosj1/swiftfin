@@ -211,7 +211,7 @@ extension MPVMediaPlayer: VideoMediaPlayer {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func videoPlayerBody(layout: VideoPlayer.VideoLayout) -> some View {
         MPVVideoPlayerView(player: player, textSubtitles: textSubtitles, layout: layout, isPictureInPictureActive: isPiPActive)
     }

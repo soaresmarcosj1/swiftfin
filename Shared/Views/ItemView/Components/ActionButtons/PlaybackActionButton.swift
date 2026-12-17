@@ -65,7 +65,7 @@ extension ItemActionButtons {
             )
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var versionPicker: some View {
             Picker(
                 selection: Binding(
@@ -85,7 +85,7 @@ extension ItemActionButtons {
             .pickerStyle(.menu)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var qualityPicker: some View {
             Picker(
                 selection: Binding(
@@ -104,7 +104,7 @@ extension ItemActionButtons {
             .pickerStyle(.menu)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func trackPicker(
             _ title: String,
             streams: [MediaStream],
@@ -125,7 +125,7 @@ extension ItemActionButtons {
             .pickerStyle(.menu)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Menu(
                 ItemActionButton.playback.displayTitle,

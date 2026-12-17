@@ -11,7 +11,7 @@ import SwiftUI
 #if os(tvOS)
 struct BasicHoverButtonStyle: ButtonStyle {
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .hoverEffect(.lift)

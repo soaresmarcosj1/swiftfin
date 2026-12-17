@@ -22,7 +22,7 @@ extension APIKeysView {
         let deleteAction: () -> Void
         let replaceAction: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         private var rowContent: some View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(apiKey.appName ?? L10n.unknown)
@@ -45,7 +45,7 @@ extension APIKeysView {
             .multilineTextAlignment(.leading)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             apiKey.shareLink {
                 rowContent

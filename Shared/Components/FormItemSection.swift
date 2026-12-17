@@ -14,7 +14,7 @@ struct FormItemSection<Item: Poster>: PresentationView {
     @SharedPoster
     var item: Item
 
-    @ContentBuilder
+    @ViewBuilder
     var standardView: some View {
         Section {
             HStack(alignment: .bottom, spacing: 12) {
@@ -59,7 +59,7 @@ struct FormItemSection<Item: Poster>: PresentationView {
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var largeView: some View {
         Section(L10n.media) {
             if let baseItem = item as? BaseItemDto,

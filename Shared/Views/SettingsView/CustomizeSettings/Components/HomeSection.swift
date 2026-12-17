@@ -29,7 +29,7 @@ extension CustomizeSettingsView {
         @Default(.Customization.Home.heroSliderCollectionName)
         private var heroSliderCollectionName
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Section(L10n.home) {
                 #if !os(tvOS)

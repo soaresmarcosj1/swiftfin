@@ -29,7 +29,7 @@ extension EditMetadataView {
 
         // MARK: - Body
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Section(L10n.series) {
                 seriesStatusView
@@ -48,7 +48,7 @@ extension EditMetadataView {
 
         // MARK: - Series Status View
 
-        @ContentBuilder
+        @ViewBuilder
         private var seriesStatusView: some View {
             Picker(
                 L10n.status,
@@ -67,7 +67,7 @@ extension EditMetadataView {
 
         // MARK: - Air Time View
 
-        @ContentBuilder
+        @ViewBuilder
         private var airTimeView: some View {
             DatePicker(
                 L10n.airTime,
@@ -83,7 +83,7 @@ extension EditMetadataView {
 
         // MARK: - Air Days View
 
-        @ContentBuilder
+        @ViewBuilder
         private var airDaysView: some View {
             ForEach(DayOfWeek.allCases, id: \.self) { field in
                 Toggle(
@@ -97,7 +97,7 @@ extension EditMetadataView {
 
         // MARK: - Run Time View
 
-        @ContentBuilder
+        @ViewBuilder
         private var runTimeView: some View {
             StateAdapter(initialValue: false) { isPresented in
                 ChevronButton(

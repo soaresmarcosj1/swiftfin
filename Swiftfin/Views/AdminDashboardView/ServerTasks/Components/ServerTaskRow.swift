@@ -26,7 +26,7 @@ extension ServerTasksView {
             viewModel.task.state == .running
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var contentView: some View {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
@@ -81,7 +81,7 @@ extension ServerTasksView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ChevronButton {
                 router.route(to: .taskDetails(viewModel: viewModel))

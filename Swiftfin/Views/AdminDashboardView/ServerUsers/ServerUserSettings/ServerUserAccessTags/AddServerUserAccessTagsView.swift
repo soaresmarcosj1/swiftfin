@@ -63,7 +63,7 @@ struct AddServerUserAccessTagsView: View {
 
     // MARK: - Body
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form {
             Section(L10n.access) {

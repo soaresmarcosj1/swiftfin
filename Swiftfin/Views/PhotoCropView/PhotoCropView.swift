@@ -33,7 +33,7 @@ struct PhotoCropView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         _PhotoCropView(
             initialImage: image,

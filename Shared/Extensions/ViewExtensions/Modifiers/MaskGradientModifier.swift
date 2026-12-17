@@ -30,7 +30,7 @@ struct MaskGradientModifier: ViewModifier {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var gradient: some View {
         switch style {
         case .linear:
@@ -50,7 +50,7 @@ struct MaskGradientModifier: ViewModifier {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .mask {

@@ -133,7 +133,7 @@ nonisolated struct EasedGradient: View, ShapeStyle {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         linearGradient
     }

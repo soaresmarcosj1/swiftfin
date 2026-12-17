@@ -21,7 +21,7 @@ struct GaugeProgressViewStyle: ProgressViewStyle {
         self.systemImage = systemImage
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         ZStack {
             if let systemImage {

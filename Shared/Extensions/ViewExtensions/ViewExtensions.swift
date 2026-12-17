@@ -17,21 +17,21 @@ extension View {
         Backport(content: self)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func assign<P: Publisher>(_ publisher: P, to binding: Binding<P.Output>) -> some View where P.Failure == Never {
         onReceive(publisher) { output in
             binding.wrappedValue = output
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func blurred(style: UIBlurEffect.Style = .regular) -> some View {
         overlay {
             BlurView(style: style)
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func bottomEdgeGradient(bottomColor: Color) -> some View {
         modifier(BottomEdgeGradientModifier(bottomColor: bottomColor))
     }
@@ -43,7 +43,7 @@ extension View {
         return copy
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func cornerRadius(
         _ radius: CGFloat,
         corners: RectangleCorner = .all,
@@ -72,7 +72,7 @@ extension View {
     }
 
     /// Apply a corner radius as a ratio of a view's side
-    @ContentBuilder
+    @ViewBuilder
     func cornerRadius(
         ratio: CGFloat,
         of side: KeyPath<CGSize, CGFloat>,
@@ -87,12 +87,12 @@ extension View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func edgePadding(_ edges: Edge.Set = .all) -> some View {
         modifier(EdgePaddingModifier(edges: edges))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     @inlinable
     func enabled(_ enabled: Bool) -> some View {
         disabled(!enabled)
@@ -104,7 +104,7 @@ extension View {
     }
 
     /// Error Message Alert
-    @ContentBuilder
+    @ViewBuilder
     func errorMessage(
         _ error: Binding<Error?>,
         dismissAction: @escaping () -> Void = {}
@@ -128,7 +128,7 @@ extension View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func errorAlert<Events: Publisher>(
         _ events: Events,
         dismissAction: @escaping () -> Void = {}
@@ -141,7 +141,7 @@ extension View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     @inlinable
     func hidden(_ isHidden: Bool) -> some View {
         if isHidden {
@@ -153,9 +153,9 @@ extension View {
 
     /// - Important: Do *not* use this modifier for dynamically showing/hiding views.
     ///              Instead, use a native `if` statement.
-    @ContentBuilder
+    @ViewBuilder
     @inlinable
-    func `if`(_ condition: Bool, @ContentBuilder transform: (Self) -> some View) -> some View {
+    func `if`(_ condition: Bool, @ViewBuilder transform: (Self) -> some View) -> some View {
         if condition {
             transform(self)
         } else {
@@ -165,12 +165,12 @@ extension View {
 
     /// - Important: Do *not* use this modifier for dynamically showing/hiding views.
     ///              Instead, use a native `if/else` statement.
-    @ContentBuilder
+    @ViewBuilder
     @inlinable
     func `if`<Content: View>(
         _ condition: Bool,
-        @ContentBuilder transformIf: (Self) -> Content,
-        @ContentBuilder transformElse: (Self) -> Content
+        @ViewBuilder transformIf: (Self) -> Content,
+        @ViewBuilder transformElse: (Self) -> Content
     ) -> some View {
         if condition {
             transformIf(self)
@@ -181,11 +181,11 @@ extension View {
 
     /// - Important: Do *not* use this modifier for dynamically showing/hiding views.
     ///              Instead, use a native `if let` statement.
-    @ContentBuilder
+    @ViewBuilder
     @inlinable
     func ifLet<Value>(
         _ value: Value?,
-        @ContentBuilder transform: (Self, Value) -> some View
+        @ViewBuilder transform: (Self, Value) -> some View
     ) -> some View {
         if let value {
             transform(self, value)
@@ -196,12 +196,12 @@ extension View {
 
     /// - Important: Do *not* use this modifier for dynamically showing/hiding views.
     ///              Instead, use a native `if let/else` statement.
-    @ContentBuilder
+    @ViewBuilder
     @inlinable
     func ifLet<Value, Content: View>(
         _ value: Value?,
-        @ContentBuilder transformIf: (Self, Value) -> Content,
-        @ContentBuilder transformElse: (Self) -> Content
+        @ViewBuilder transformIf: (Self, Value) -> Content,
+        @ViewBuilder transformElse: (Self) -> Content
     ) -> some View {
         if let value {
             transformIf(self, value)
@@ -211,8 +211,8 @@ extension View {
     }
 
     // TODO: rename `invertedMask`?
-    @ContentBuilder
-    func inverseMask(alignment: Alignment = .center, @ContentBuilder _ content: @escaping () -> some View) -> some View {
+    @ViewBuilder
+    func inverseMask(alignment: Alignment = .center, @ViewBuilder _ content: @escaping () -> some View) -> some View {
         mask(alignment: alignment) {
             content()
                 .foregroundStyle(.black)
@@ -222,38 +222,38 @@ extension View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func isEditing(_ isEditing: Bool) -> some View {
         environment(\.isEditing, isEditing)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func isHighlighted(_ isHighlighted: Bool) -> some View {
         environment(\.isHighlighted, isHighlighted)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func isSelected(_ isSelected: Bool) -> some View {
         environment(\.isSelected, isSelected)
     }
 
     /// - Important: Do not use this to add or remove a view from the view heirarchy.
     ///              Use a conditional statement instead.
-    @ContentBuilder
+    @ViewBuilder
     @inlinable
     func isVisible(_ isVisible: Bool) -> some View {
         opacity(isVisible ? 1 : 0)
             .accessibilityHidden(!isVisible)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func letterPickerBar(filterViewModel: FilterViewModel?) -> some View {
         modifier(
             LetterPickerBarModifier(viewModel: filterViewModel)
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func mask(
         gradient: MaskGradientModifier.Style,
         @ArrayBuilder<MaskGradientModifier.Stop> stops: () -> [MaskGradientModifier.Stop]
@@ -261,39 +261,39 @@ extension View {
         modifier(MaskGradientModifier(style: gradient, stops: stops()))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func onAppDidEnterBackground(_ action: @escaping () -> Void) -> some View {
         onNotification(.applicationDidEnterBackground, perform: action)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func onAppWillEnterForeground(_ action: @escaping () -> Void) -> some View {
         onNotification(.applicationWillEnterForeground, perform: action)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func onAppWillResignActive(_ action: @escaping () -> Void) -> some View {
         onNotification(.applicationWillResignActive, perform: action)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func onAppWillTerminate(_ action: @escaping () -> Void) -> some View {
         onNotification(.applicationWillTerminate, perform: action)
     }
 
     /// Perform an action on the final disappearance of a `View`.
-    @ContentBuilder
+    @ViewBuilder
     func onFinalDisappear(perform action: @escaping () -> Void) -> some View {
         modifier(OnFinalDisappearModifier(action: action))
     }
 
     /// Perform an action on the first appearance of a `View`.
-    @ContentBuilder
+    @ViewBuilder
     func onFirstAppear(perform action: @escaping () -> Void) -> some View {
         modifier(OnFirstAppearModifier(action: action))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func onNotification<P>(_ key: Notifications.Key<P>, perform action: @escaping (P) -> Void) -> some View {
         modifier(
             OnReceiveNotificationModifier(
@@ -303,22 +303,22 @@ extension View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func onSceneDidEnterBackground(_ action: @escaping () -> Void) -> some View {
         onNotification(.sceneDidEnterBackground, perform: action)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func onScenePhase(_ phase: ScenePhase, _ action: @escaping () -> Void) -> some View {
         modifier(OnScenePhaseChangedModifier(phase: phase, action: action))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func onSceneWillEnterForeground(_ action: @escaping () -> Void) -> some View {
         onNotification(.sceneWillEnterForeground, perform: action)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func posterAspectRatio(
         _ type: PosterDisplayType,
         contentMode: ContentMode = .fill
@@ -333,7 +333,7 @@ extension View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func posterBorder() -> some View {
         overlay {
             ContainerRelativeShape()
@@ -345,7 +345,7 @@ extension View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func posterCornerRadius(
         _ type: PosterDisplayType
     ) -> some View {
@@ -357,7 +357,7 @@ extension View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func subtleShadow() -> some View {
         shadow(radius: 4, y: 2)
     }
@@ -365,7 +365,7 @@ extension View {
     /// Applies the aspect ratio, corner radius, and border for the given `PosterType`
     ///
     /// Note: will not apply `subtleShadow`
-    @ContentBuilder
+    @ViewBuilder
     func posterStyle(
         _ type: PosterDisplayType,
         contentMode: ContentMode = .fill
@@ -373,7 +373,7 @@ extension View {
         modifier(PosterStyleModifier(type: type, contentMode: contentMode))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func preference<Key: PreferenceKey, V>(
         key: Key.Type,
         @ArrayBuilder<V> value: () -> [V]
@@ -381,25 +381,25 @@ extension View {
         preference(key: Key.self, value: value())
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func scrollIfLargerThanContainer(axes: Axis.Set = .vertical, padding: CGFloat = 0, alignment: Alignment = .center) -> some View {
         modifier(ScrollIfLargerThanContainerModifier(axes: axes, padding: padding, alignment: alignment))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func scrollViewOffset(_ scrollViewOffset: Binding<CGFloat>) -> some View {
         modifier(ScrollViewOffsetModifier(scrollViewOffset: scrollViewOffset))
     }
 
     /// Perform an action as the view appears given the time interval
     /// since the view last disappeared.
-    @ContentBuilder
+    @ViewBuilder
     func sinceLastDisappear(perform action: @escaping (TimeInterval) -> Void) -> some View {
         modifier(SinceLastDisappearModifier(action: action))
     }
 
-    @ContentBuilder
-    func topBarTrailing(@ContentBuilder content: @escaping () -> some View) -> some View {
+    @ViewBuilder
+    func topBarTrailing(@ViewBuilder content: @escaping () -> some View) -> some View {
         toolbar {
             ToolbarItemGroup(
                 placement: .topBarTrailing,
@@ -413,7 +413,7 @@ extension View {
     // Useful modifiers during development for layout
 
     #if DEBUG
-    @ContentBuilder
+    @ViewBuilder
     func debugBackground(_ fill: some ShapeStyle = .red.opacity(0.5)) -> some View {
         background {
             Rectangle()
@@ -421,13 +421,13 @@ extension View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func debugCross(_ fill: some ShapeStyle = .red) -> some View {
         debugVLine(fill)
             .debugHLine(fill)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func debugHLine(_ fill: some ShapeStyle) -> some View {
         overlay {
             Rectangle()
@@ -436,7 +436,7 @@ extension View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func debugOverlay(_ fill: some ShapeStyle = .red.opacity(0.5)) -> some View {
         overlay {
             Rectangle()
@@ -445,7 +445,7 @@ extension View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func debugVLine(_ fill: some ShapeStyle) -> some View {
         overlay {
             Rectangle()

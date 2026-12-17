@@ -16,7 +16,7 @@ struct SavedFiltersView: View {
     @StoredValue(.User.savedFilters)
     private var savedFilters
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form(systemImage: "line.3.horizontal.decrease") {
             if savedFilters.isEmpty {

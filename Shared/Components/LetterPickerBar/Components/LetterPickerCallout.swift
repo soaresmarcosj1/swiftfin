@@ -26,7 +26,7 @@ extension LetterPickerBar {
 
         let letter: ItemLetter
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             AlternateLayoutView {
                 ZStack {

@@ -43,7 +43,7 @@ struct PosterImage<Element: Poster>: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             Rectangle()

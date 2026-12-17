@@ -15,7 +15,7 @@ extension ItemActionButtons {
         @EnvironmentObject
         private var provider: ItemContentGroupProvider
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(
                 ItemActionButton.delete.displayTitle,

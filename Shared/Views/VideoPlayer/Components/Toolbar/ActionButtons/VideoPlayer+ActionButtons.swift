@@ -110,12 +110,12 @@ extension VideoPlayer.PlaybackControls.Toolbar {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var menuLabel: some View {
             Label(L10n.menu, systemImage: menuSystemImage)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func view(for button: VideoPlayerActionButton) -> some View {
             switch button {
             case .aspectFill:
@@ -155,7 +155,7 @@ extension VideoPlayer.PlaybackControls.Toolbar {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var compactView: some View {
             let barButtons = barActionButtons
             let menuButtons = menuActionButtons.subtracting(barActionButtons)
@@ -181,7 +181,7 @@ extension VideoPlayer.PlaybackControls.Toolbar {
             .withViewContext(.isInMenu)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var regularView: some View {
             HStack(spacing: viewLayout.toolbarButtonSpacing) {
                 ForEach(barActionButtons) { button in
@@ -212,7 +212,7 @@ extension VideoPlayer.PlaybackControls.Toolbar {
             .focusSection()
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Group {
                 if viewState.isCompact {

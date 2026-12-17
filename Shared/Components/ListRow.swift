@@ -30,8 +30,8 @@ struct ListRow<Leading: View, Content: View>: View {
 
     init(
         insets: EdgeInsets = .zero,
-        @ContentBuilder leading: @escaping () -> Leading,
-        @ContentBuilder content: @escaping () -> Content,
+        @ViewBuilder leading: @escaping () -> Leading,
+        @ViewBuilder content: @escaping () -> Content,
         action: @escaping () -> Void = {}
     ) {
         self.action = action
@@ -40,7 +40,7 @@ struct ListRow<Leading: View, Content: View>: View {
         self.leading = leading()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
             Button(action: action) {

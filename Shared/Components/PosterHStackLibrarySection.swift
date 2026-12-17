@@ -36,7 +36,7 @@ where Library.Element: LibraryElement, Library.Element: Poster {
             isFocused ? AnyShapeStyle(Color.white.overlayColor) : AnyShapeStyle(HierarchicalShapeStyle.primary)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .foregroundStyle(foregroundStyle)
@@ -72,7 +72,7 @@ where Library.Element: LibraryElement, Library.Element: Poster {
         router.route(to: .library(library: viewModel.library, displayTitle: group.displayTitle))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var headerTitle: some View {
         Text(group.displayTitle)
             .font(.title2)
@@ -80,7 +80,7 @@ where Library.Element: LibraryElement, Library.Element: Poster {
             .lineLimit(1)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var header: some View {
         if group.environment.isHeaderButtonEnabled {
             Button(action: routeToLibrary) {
@@ -101,7 +101,7 @@ where Library.Element: LibraryElement, Library.Element: Poster {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var sectionHeader: some View {
         if group.environment.isHeaderButtonEnabled {
             header
@@ -114,7 +114,7 @@ where Library.Element: LibraryElement, Library.Element: Poster {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if viewModel.elements.isNotEmpty {
             ContentGroupSection {

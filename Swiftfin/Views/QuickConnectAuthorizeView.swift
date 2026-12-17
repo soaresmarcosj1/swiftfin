@@ -33,7 +33,7 @@ struct QuickConnectAuthorizeView: View {
         self._viewModel = StateObject(wrappedValue: QuickConnectAuthorizeViewModel(user: user))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var loginUserRow: some View {
         HStack {
             if let userSession = viewModel.userSession {
@@ -54,7 +54,7 @@ struct QuickConnectAuthorizeView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form {
             Section {

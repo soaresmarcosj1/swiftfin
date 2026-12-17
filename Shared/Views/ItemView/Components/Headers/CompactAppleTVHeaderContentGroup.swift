@@ -96,7 +96,7 @@ extension ItemView {
                 }
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var logo: some View {
                 ImageView(
                     provider.item.imageSource(
@@ -128,7 +128,7 @@ extension ItemView {
                 .accessibilityRemoveTraits(.isImage)
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var genresLine: some View {
                 HStack(spacing: 6) {
                     if let typeLabel {
@@ -147,7 +147,7 @@ extension ItemView {
                 .lineLimit(1)
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var primaryActionRow: some View {
                 HStack(spacing: 12) {
                     ItemView.PlayButton(provider: provider)
@@ -166,7 +166,7 @@ extension ItemView {
                 }
             }
 
-            @ContentBuilder
+            @ViewBuilder
             private var overlay: some View {
                 let heroHeight = max(0, artworkLayout.size.width) / headerAspectRatio
 
@@ -214,7 +214,7 @@ extension ItemView {
                 }
             }
 
-            @ContentBuilder
+            @ViewBuilder
             var body: some View {
                 let width = artworkLayout.size.width
                 let height = width / headerAspectRatio

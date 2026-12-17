@@ -24,7 +24,7 @@ struct ServerTaskDetailsView: View {
         viewModel.task.state == .running || viewModel.task.state == .cancelling
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             ListTitleSection(
@@ -98,7 +98,7 @@ struct ServerTaskDetailsView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         contentView
             .animation(.linear(duration: 0.1), value: viewModel.task.state)

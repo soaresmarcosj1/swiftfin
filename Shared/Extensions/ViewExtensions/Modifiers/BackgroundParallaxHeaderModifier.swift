@@ -10,10 +10,10 @@ import SwiftUI
 
 extension View {
 
-    @ContentBuilder
+    @ViewBuilder
     func backgroundParallaxHeader(
         multiplier: CGFloat = 1,
-        @ContentBuilder header: @escaping () -> some View
+        @ViewBuilder header: @escaping () -> some View
     ) -> some View {
         modifier(
             BackgroundParallaxHeaderModifier(
@@ -41,7 +41,7 @@ struct BackgroundParallaxHeaderModifier<Background: View>: ViewModifier {
 
     init(
         multiplier: CGFloat = 1,
-        @ContentBuilder header: @escaping () -> Background
+        @ViewBuilder header: @escaping () -> Background
     ) {
         self.background = header()
         self.multiplier = multiplier
@@ -97,7 +97,7 @@ struct BackgroundParallaxHeaderModifier<Background: View>: ViewModifier {
         return 1 + (navigationBarHeight + overscroll) / headerSize.height
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .trackingFrame($contentFrame)

@@ -41,11 +41,11 @@ extension SeriesEpisodeContentGroup {
 
         private let header: Header
 
-        init(@ContentBuilder header: () -> Header) {
+        init(@ViewBuilder header: () -> Header) {
             self.header = header()
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             EpisodeCollectionLayout(
                 elements: EpisodeElement.loadingElements,
@@ -70,7 +70,7 @@ extension SeriesEpisodeContentGroup {
         init(
             playButtonItem: BaseItemDto?,
             seasonViewModel: PagingLibraryViewModel<EpisodeLibrary>,
-            @ContentBuilder header: () -> Header
+            @ViewBuilder header: () -> Header
         ) {
             self.header = header()
             self.playButtonItem = playButtonItem
@@ -103,7 +103,7 @@ extension SeriesEpisodeContentGroup {
             return elements.first?.id
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             EpisodeCollectionLayout(
                 elements: elements,
@@ -141,8 +141,8 @@ extension SeriesEpisodeContentGroup {
         init(
             elements: [EpisodeElement],
             preferredElementID: EpisodeElement.ID?,
-            @ContentBuilder header: () -> Header,
-            @ContentBuilder content: @escaping (EpisodeElement) -> Content
+            @ViewBuilder header: () -> Header,
+            @ViewBuilder content: @escaping (EpisodeElement) -> Content
         ) {
             self.content = content
             self.elements = elements
@@ -158,7 +158,7 @@ extension SeriesEpisodeContentGroup {
             )
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ContentGroupSection {
                 CollectionHStack(
@@ -202,7 +202,7 @@ extension SeriesEpisodeContentGroup {
         let element: EpisodeElement
         let refresh: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             switch element {
             case .empty:

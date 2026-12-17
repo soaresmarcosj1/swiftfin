@@ -28,7 +28,7 @@ struct ServerTaskTriggerView: View {
         viewModel.task.triggers?.contains(where: { $0 == taskTriggerInfo }) == true
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var dayPicker: some View {
         Picker(
             L10n.dayOfWeek,
@@ -36,7 +36,7 @@ struct ServerTaskTriggerView: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var timePicker: some View {
         DatePicker(
             L10n.time,
@@ -55,7 +55,7 @@ struct ServerTaskTriggerView: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var intervalPicker: some View {
         HourMinutePicker(
             title: L10n.every,
@@ -68,7 +68,7 @@ struct ServerTaskTriggerView: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         Form {
             Section {
@@ -117,7 +117,7 @@ struct ServerTaskTriggerView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         contentView
             .animation(.linear(duration: 0.2), value: isDuplicate)

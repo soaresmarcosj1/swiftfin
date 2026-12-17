@@ -52,7 +52,7 @@ struct ItemElementSearchView<Editor: ItemComponentEditor>: View {
         self.existsOnServer = existsOnServer
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Section {
             TextField(L10n.name, text: $input.name)

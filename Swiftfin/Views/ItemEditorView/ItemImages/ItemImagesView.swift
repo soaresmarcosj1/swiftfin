@@ -45,7 +45,7 @@ struct ItemImagesView: View {
         viewModel.images[selectedType] ?? []
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {
@@ -147,7 +147,7 @@ struct ItemImagesView: View {
         .errorMessage($uploadError)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -175,7 +175,7 @@ struct ItemImagesView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var imagesView: some View {
         if selectedImages.isNotEmpty {
             CollectionHStack(
@@ -206,7 +206,7 @@ struct ItemImagesView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var typePicker: some View {
         Menu {
             ForEach(ImageType.allCases.sorted(using: \.rawValue), id: \.self) { imageType in
@@ -231,7 +231,7 @@ struct ItemImagesView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var addImageMenu: some View {
         Button(L10n.search, systemImage: "magnifyingglass") {
             router.route(to: .remoteImageSearch(viewModel: viewModel, imageType: selectedType))
@@ -248,7 +248,7 @@ struct ItemImagesView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func imageButton(imageInfo: ImageInfo) -> some View {
         if let userSession = viewModel.userSession {
             Button {
@@ -278,7 +278,7 @@ struct ItemImagesView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var addImageButton: some View {
         Menu {
             addImageMenu

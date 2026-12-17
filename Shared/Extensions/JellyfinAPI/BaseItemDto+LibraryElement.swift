@@ -56,7 +56,7 @@ extension BaseItemDto: LibraryElement {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(
         libraryStyle: LibraryStyle,
         action: (() -> Void)?
@@ -65,7 +65,7 @@ extension BaseItemDto: LibraryElement {
     }
 
     @MainActor
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(
         libraryStyle: LibraryStyle,
         action: (() -> Void)?,
@@ -96,7 +96,7 @@ private struct BaseItemDtoLibraryGridElement: View {
         item.supportedLibraryStyleOptions(grouping: grouping).normalized(libraryStyle)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         PosterButton(
             item: item,
@@ -138,7 +138,7 @@ private struct BaseItemDtoLibraryListElement: View {
         item.supportedLibraryStyleOptions(grouping: grouping).normalized(libraryStyle)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func currentProgramView(_ program: BaseItemDto) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             if program.id != item.id {
@@ -176,7 +176,7 @@ private struct BaseItemDtoLibraryListElement: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var accessoryView: some View {
         DotHStack {
             if item.type == .episode, let seasonEpisodeLocator = item.seasonEpisodeLabel {
@@ -195,7 +195,7 @@ private struct BaseItemDtoLibraryListElement: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ListRow(insets: .init(vertical: 8, horizontal: viewLayout.edgePadding)) {
             PosterImage(

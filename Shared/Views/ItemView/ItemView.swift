@@ -117,7 +117,7 @@ struct ItemView: View {
         return [header] + viewModel.groups
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var content: some View {
         if isEnhanced, !viewLayout.isLarge {
             BlurredNavigationBarScrollView(groups: contentGroups)
@@ -130,7 +130,7 @@ struct ItemView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         let (_, overflow, menu) = buttonConfiguration.resolvedButtons(for: provider)
 

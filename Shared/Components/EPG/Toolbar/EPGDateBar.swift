@@ -22,7 +22,7 @@ struct EPGDateBar: View {
         Calendar.current.isDate(date, inSameDayAs: viewModel.selectedDate)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         AlternateLayoutView {
             ZStack {

@@ -17,7 +17,7 @@ struct Backport<Content> {
 @MainActor
 extension Backport where Content: View {
 
-    @ContentBuilder
+    @ViewBuilder
     func backgroundExtensionEffect() -> some View {
         if #available(iOS 26.0, tvOS 26.0, *) {
             content.backgroundExtensionEffect()
@@ -26,7 +26,7 @@ extension Backport where Content: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func buttonStyle(
         _ style: some BackportButtonStyle
     ) -> some View {
@@ -35,7 +35,7 @@ extension Backport where Content: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func glassEffect(
         _ glass: BackportGlass = .regular,
         in shape: some Shape
@@ -48,7 +48,7 @@ extension Backport where Content: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func scrollEdgeEffectStyle(
         _ style: ScrollEdgeEffectStyle?,
         for edges: Edge.Set

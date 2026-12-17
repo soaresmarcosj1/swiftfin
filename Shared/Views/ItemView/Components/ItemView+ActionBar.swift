@@ -36,7 +36,7 @@ extension ItemView {
             self.alignment = alignment
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             let (visible, overflow, menu) = buttonConfiguration.resolvedButtons(for: provider)
             let hasBarMenu = viewLayout.isLarge && (overflow.isNotEmpty || menu.isNotEmpty)

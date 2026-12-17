@@ -20,15 +20,15 @@ struct MarkedList<Content: View, Marker: View>: View {
 
     init(
         spacing: CGFloat,
-        @ContentBuilder marker: @escaping (Int) -> Marker,
-        @ContentBuilder content: @escaping () -> Content
+        @ViewBuilder marker: @escaping (Int) -> Marker,
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self.marker = marker
         self.content = content()
         self.spacing = spacing
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         _VariadicView.Tree(
             MarkedListLayout(
@@ -48,7 +48,7 @@ extension MarkedList {
         let spacing: CGFloat
         let marker: (Int) -> Marker
 
-        @ContentBuilder
+        @ViewBuilder
         func body(children: _VariadicView.Children) -> some View {
             VStack(alignment: .leading, spacing: spacing) {
                 ForEach(Array(zip(children.indices, children)), id: \.0) { child in
@@ -71,7 +71,7 @@ extension MarkedList {
         let marker: Marker
         let content: EntryContent
 
-        @ContentBuilder
+        @ViewBuilder
         private var _bullet: some View {
             marker
                 .trackingSize($markerSize)
@@ -79,7 +79,7 @@ extension MarkedList {
 
         // TODO: this can cause clipping issues with text since
         //       with .offset, find fix
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ZStack {
                 content

@@ -35,7 +35,7 @@ struct ServerUserDeviceAccessView: View {
         self.tempPolicy = policy
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         contentView
             .toolbarTitleDisplayMode(.inline)
@@ -82,7 +82,7 @@ struct ServerUserDeviceAccessView: View {
             .errorMessage($viewModel.error)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             ZStack {

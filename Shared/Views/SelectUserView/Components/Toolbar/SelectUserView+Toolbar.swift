@@ -60,7 +60,7 @@ extension SelectUserView {
             self.onDelete = onDelete
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             if viewLayout.isCompact {
                 compactView
@@ -69,7 +69,7 @@ extension SelectUserView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var compactView: some View {
             if !isEditing {
                 HStack(spacing: 16) {
@@ -84,7 +84,7 @@ extension SelectUserView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var regularView: some View {
             HStack(alignment: .top, spacing: viewLayout.value(standard: nil, large: 32)) {
                 if isEditing {
@@ -105,7 +105,7 @@ extension SelectUserView {
             )
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var editView: some View {
             Button(action: toggleUsers) {
                 Text(selectedUsers.count == allUsers.count ? L10n.removeAll : L10n.selectAll)
@@ -130,7 +130,7 @@ extension SelectUserView {
             .disabled(selectedUsers.isEmpty)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var regularContentView: some View {
             Menu {
                 AdvancedMenuContent(

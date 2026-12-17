@@ -39,7 +39,7 @@ struct ServerUsersView: View {
 
     // MARK: - Body
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {
@@ -169,7 +169,7 @@ struct ServerUsersView: View {
 
     // MARK: - User List View
 
-    @ContentBuilder
+    @ViewBuilder
     private var userListView: some View {
         List {
             InsetGroupedListHeader(
@@ -213,7 +213,7 @@ struct ServerUsersView: View {
 
     // MARK: - Navigation Bar Select/Remove All Content
 
-    @ContentBuilder
+    @ViewBuilder
     private var navigationBarSelectView: some View {
         let isAllSelected: Bool = selectedUsers.count == viewModel.users.count
 
@@ -240,7 +240,7 @@ struct ServerUsersView: View {
 
     // MARK: - Delete Selected Users Confirmation Actions
 
-    @ContentBuilder
+    @ViewBuilder
     private var deleteSelectedUsersConfirmationActions: some View {
         Button(L10n.cancel, role: .cancel) {}
 
@@ -253,7 +253,7 @@ struct ServerUsersView: View {
 
     // MARK: - Delete User Confirmation Actions
 
-    @ContentBuilder
+    @ViewBuilder
     private var deleteUserConfirmationActions: some View {
         Button(L10n.cancel, role: .cancel) {}
 

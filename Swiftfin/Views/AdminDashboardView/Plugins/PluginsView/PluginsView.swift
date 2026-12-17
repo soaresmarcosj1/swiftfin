@@ -17,7 +17,7 @@ struct PluginsView: View {
     @StateObject
     private var viewModel = PluginsViewModel()
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             ListTitleSection(
@@ -40,7 +40,7 @@ struct PluginsView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {

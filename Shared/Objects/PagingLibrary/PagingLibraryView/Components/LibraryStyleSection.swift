@@ -26,7 +26,7 @@ struct LibraryStyleSection: View {
         self.canAdjustListColumns = canAdjustListColumns
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if options.displayTypes.count > 1 {
             Picker(selection: $libraryStyle.displayType) {

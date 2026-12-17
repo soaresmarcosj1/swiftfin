@@ -19,10 +19,10 @@ struct OnSizeChangedModifier<Wrapped: View>: ViewModifier {
     @State
     private var size: CGSize = .zero
 
-    @ContentBuilder
+    @ViewBuilder
     var wrapped: (CGSize) -> Wrapped
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         wrapped(size)
             .onSizeChanged { newSize, _ in
@@ -33,7 +33,7 @@ struct OnSizeChangedModifier<Wrapped: View>: ViewModifier {
 
 extension View {
 
-    @ContentBuilder
+    @ViewBuilder
     func onSizeChanged(
         perform action: @escaping (CGSize, EdgeInsets) -> Void
     ) -> some View {

@@ -123,7 +123,7 @@ struct CapsuleButtonStyle: ButtonStyle {
         return isFocused || isSelectionActive ? 1 : 0.8
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var background: some View {
         // Keep the glass configuration stable as focus and selection change.
         Color.clear
@@ -148,7 +148,7 @@ struct CapsuleButtonStyle: ButtonStyle {
         return 1
     }
 
-    @ContentBuilder
+    @ViewBuilder
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(font ?? metrics.font)

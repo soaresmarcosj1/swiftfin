@@ -19,7 +19,7 @@ struct EPGSupplement {
 
 extension EPGSupplement: VideoPlayerSupplement {
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         GuideOverlay()
     }
@@ -39,7 +39,7 @@ extension EPGSupplement: VideoPlayerSupplement {
 
         private let refreshInterval: TimeInterval = 3 * 60
 
-        @ContentBuilder
+        @ViewBuilder
         private var content: some View {
             EPGLoadableView(viewModel: viewModel) {
                 EPGContentView(
@@ -80,12 +80,12 @@ extension EPGSupplement: VideoPlayerSupplement {
             .focusSection()
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var standardView: some View {
             content
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var largeView: some View {
             content
                 .focusSection()

@@ -14,8 +14,8 @@ struct NavigationBarDrawerView<Content: View, Drawer: View>: PlatformViewControl
     private let content: Content
 
     init(
-        @ContentBuilder drawer: @escaping () -> Drawer,
-        @ContentBuilder content: @escaping () -> Content
+        @ViewBuilder drawer: @escaping () -> Drawer,
+        @ViewBuilder content: @escaping () -> Content
     ) {
         self.drawer = drawer()
         self.content = content()

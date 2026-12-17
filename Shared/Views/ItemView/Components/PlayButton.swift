@@ -40,7 +40,7 @@ struct PlayButton: View {
         playMedia(intent: playbackIntent)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Button {
             play()

@@ -17,7 +17,7 @@ struct AboutAppView: View {
     @Router
     private var router
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form(image: .jellyfinBlobBlue) {
             if !viewLayout.isLarge {

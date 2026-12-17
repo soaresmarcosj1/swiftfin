@@ -12,7 +12,7 @@ extension VideoPlayer.PlaybackControls {
 
     struct OverlayMenuStyle: MenuStyle {
 
-        @ContentBuilder
+        @ViewBuilder
         func makeBody(configuration: Configuration) -> some View {
             Menu(configuration)
                 .menuStyle(.button)
@@ -27,7 +27,7 @@ extension VideoPlayer.PlaybackControls {
         @AdaptiveLayout
         private var viewLayout
 
-        @ContentBuilder
+        @ViewBuilder
         func body(content: Content) -> some View {
             content
                 .font(.system(size: viewLayout.isLarge ? 30 : 20, weight: .semibold))
@@ -72,7 +72,7 @@ extension VideoPlayer.PlaybackControls {
             isMenu ? .menu(interactionID) : .button(interactionID)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         func makeBody(configuration: Configuration) -> some View {
             styledLabel(configuration)
                 .onChange(of: configuration.isPressed) {
@@ -84,7 +84,7 @@ extension VideoPlayer.PlaybackControls {
                 }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func label(_ configuration: Configuration) -> some View {
             configuration.label
                 .foregroundStyle(isEnabled ? isFocused ? AnyShapeStyle(Color.black) : AnyShapeStyle(HierarchicalShapeStyle.primary) :
@@ -96,7 +96,7 @@ extension VideoPlayer.PlaybackControls {
                 .contentTransition(.symbolEffect(.replace, options: .speed(symbolEffectSpeed)))
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func styledLabel(_ configuration: Configuration) -> some View {
             if #available(iOS 26.0, tvOS 26.0, *), UIDevice.supportsLiquidGlass {
                 if isInBar, !viewLayout.isLarge {
@@ -115,7 +115,7 @@ extension VideoPlayer.PlaybackControls {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func legacyLabel(_ configuration: Configuration) -> some View {
             label(configuration)
                 .scaleEffect(configuration.isPressed ? 0.8 : 1)

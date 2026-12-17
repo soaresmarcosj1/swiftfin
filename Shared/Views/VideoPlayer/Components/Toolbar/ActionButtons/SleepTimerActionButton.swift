@@ -19,7 +19,7 @@ extension VideoPlayer.PlaybackControls.Toolbar.ActionButtons {
         @Environment(ViewState.self)
         private var viewState
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             let sleepTimer = mediaPlayerManager.sleepTimer
 

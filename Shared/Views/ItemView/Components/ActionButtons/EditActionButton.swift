@@ -18,7 +18,7 @@ extension ItemActionButtons {
         @Router
         private var router
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(
                 ItemActionButton.editMetadata.displayTitle,

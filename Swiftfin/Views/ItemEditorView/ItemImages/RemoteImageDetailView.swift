@@ -31,7 +31,7 @@ struct RemoteImageDetailView: View {
         targetImageType == .mobileBackdrop
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             Section {

@@ -8,11 +8,11 @@
 
 import SwiftUI
 
-@ContentBuilder
+@ViewBuilder
 @MainActor
 func BulletedList(
     spacing: CGFloat = 8,
-    @ContentBuilder content: @escaping () -> some View
+    @ViewBuilder content: @escaping () -> some View
 ) -> some View {
     MarkedList(spacing: spacing) { _ in
         ZStack {

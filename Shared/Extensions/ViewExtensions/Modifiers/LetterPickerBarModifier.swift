@@ -19,7 +19,7 @@ struct LetterPickerBarModifier: ViewModifier {
 
     let viewModel: FilterViewModel?
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         if let edge = letterPickerOrientation.edge,
            let viewModel,

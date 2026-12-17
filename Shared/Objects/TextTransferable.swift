@@ -29,7 +29,7 @@ public extension TextTransferable {
     }
 
     #if os(iOS)
-    @ContentBuilder
+    @ViewBuilder
     var shareLink: some View {
         ShareLink(
             item: self,
@@ -37,8 +37,8 @@ public extension TextTransferable {
         )
     }
 
-    @ContentBuilder
-    func shareLink(@ContentBuilder label: () -> some View) -> some View {
+    @ViewBuilder
+    func shareLink(@ViewBuilder label: () -> some View) -> some View {
         ShareLink(
             item: self,
             preview: SharePreview(transferTitle),

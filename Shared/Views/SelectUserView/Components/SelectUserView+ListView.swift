@@ -42,7 +42,7 @@ extension SelectUserView {
             self.onDelete = onDelete
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             List {
                 ForEach(users, id: \.user.id) { item in

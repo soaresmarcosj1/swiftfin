@@ -19,7 +19,7 @@ struct IdentifyItemResultView: View {
 
     let result: RemoteSearchResult
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             FormItemSection(item: result)

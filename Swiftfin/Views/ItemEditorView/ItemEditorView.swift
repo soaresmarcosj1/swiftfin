@@ -18,7 +18,7 @@ struct ItemEditorView: View {
     @Router
     private var router
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {
@@ -51,7 +51,7 @@ struct ItemEditorView: View {
         .errorMessage($viewModel.error)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             ListTitleSection(

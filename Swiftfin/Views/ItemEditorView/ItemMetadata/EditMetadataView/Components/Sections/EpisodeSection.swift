@@ -19,7 +19,7 @@ extension EditMetadataView {
 
         // MARK: - Body
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Section(L10n.season) {
                 // MARK: - Season Number

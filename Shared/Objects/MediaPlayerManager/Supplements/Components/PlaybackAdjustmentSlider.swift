@@ -31,7 +31,7 @@ struct PlaybackAdjustmentSlider: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var slider: some View {
         #if os(tvOS)
         SliderContainer(
@@ -61,7 +61,7 @@ struct PlaybackAdjustmentSlider: View {
         #endif
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var presetButtons: some View {
         ForEach(presets, id: \.self) { preset in
             Button {
@@ -75,7 +75,7 @@ struct PlaybackAdjustmentSlider: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         VStack(spacing: viewLayout.isLarge ? 24 : 12) {
             Text(formatValue(value))

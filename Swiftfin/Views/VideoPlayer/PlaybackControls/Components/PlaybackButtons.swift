@@ -29,7 +29,7 @@ extension VideoPlayer.PlaybackControls {
             !mediaSession.item.isLiveStream
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var playButton: some View {
             Button {
                 switch mediaSession.playbackRequestStatus {
@@ -51,7 +51,7 @@ extension VideoPlayer.PlaybackControls {
             .disabled(!mediaSession.canControlPlayback)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var jumpForwardButton: some View {
             JumpButton(interval: jumpForwardInterval, isForward: true) {
                 mediaSession.seek(by: jumpForwardInterval.rawValue)
@@ -59,7 +59,7 @@ extension VideoPlayer.PlaybackControls {
             .disabled(!mediaSession.canSeek)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var jumpBackwardButton: some View {
             JumpButton(interval: jumpBackwardInterval, isForward: false) {
                 mediaSession.seek(by: .zero - (jumpBackwardInterval.rawValue))
@@ -67,7 +67,7 @@ extension VideoPlayer.PlaybackControls {
             .disabled(!mediaSession.canSeek)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             HStack(spacing: 0) {
                 if shouldShowJumpButtons {
@@ -97,7 +97,7 @@ extension VideoPlayer.PlaybackControls {
         let isForward: Bool
         let action: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button {
                 action()

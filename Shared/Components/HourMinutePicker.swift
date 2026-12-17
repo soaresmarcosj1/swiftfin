@@ -34,7 +34,7 @@ struct HourMinutePicker: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ChevronButton(
             title,

@@ -27,12 +27,12 @@ extension BaseItemPerson: Poster {
         "person.fill"
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterLabel: some View {
         BaseItemDto(person: self).posterLabel
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var posterContextMenu: some View {
         BaseItemDto(person: self).posterContextMenu
     }

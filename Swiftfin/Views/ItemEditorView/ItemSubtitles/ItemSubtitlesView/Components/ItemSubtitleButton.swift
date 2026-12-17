@@ -21,7 +21,7 @@ extension ItemSubtitlesView {
         let subtitle: MediaStream
         let action: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             Button(action: action) {
                 HStack {

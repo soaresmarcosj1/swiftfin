@@ -24,7 +24,7 @@ struct ServerLogsView: View {
     @StateObject
     private var viewModel = ServerLogsViewModel()
 
-    @ContentBuilder
+    @ViewBuilder
     private var contentView: some View {
         List {
             ListTitleSection(
@@ -58,7 +58,7 @@ struct ServerLogsView: View {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         ZStack {
             switch viewModel.state {

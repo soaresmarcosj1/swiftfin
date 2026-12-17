@@ -27,7 +27,7 @@ struct ListRowCheckbox: View {
         viewLayout.value(standard: 24, large: 36)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if isEditing {
             if isSelected {

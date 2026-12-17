@@ -33,7 +33,7 @@ extension SeriesEpisodeContentGroup {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             EpisodeCardLayout(
                 header: episode.displayTitle,
@@ -81,7 +81,7 @@ extension SeriesEpisodeContentGroup {
         let systemImage: String?
         let action: () -> Void
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             EpisodeCardLayout(
                 header: title,
@@ -151,7 +151,7 @@ extension SeriesEpisodeContentGroup {
             artworkAction: @escaping () -> Void,
             contentAction: @escaping () -> Void,
             contextMenuItem: BaseItemDto? = nil,
-            @ContentBuilder artwork: () -> Artwork
+            @ViewBuilder artwork: () -> Artwork
         ) {
             self.header = header
             self.subHeader = subHeader
@@ -162,7 +162,7 @@ extension SeriesEpisodeContentGroup {
             self.artwork = artwork()
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func contextMenuPreview(for item: BaseItemDto) -> some View {
             VStack(alignment: .leading) {
                 PosterImage(
@@ -185,7 +185,7 @@ extension SeriesEpisodeContentGroup {
             .glassEffect(in: .rect(cornerRadius: 10))
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var artworkButton: some View {
             let button = Button(action: artworkAction) {
                 if let contextMenuItem {
@@ -214,7 +214,7 @@ extension SeriesEpisodeContentGroup {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             VStack(alignment: .leading) {
                 artworkButton
@@ -258,7 +258,7 @@ extension SeriesEpisodeContentGroup {
         let subHeader: String
         let content: String
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             AlternateLayoutView(alignment: .topLeading) {
                 let sizingText = Text(verbatim: "0")
@@ -269,7 +269,7 @@ extension SeriesEpisodeContentGroup {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func metadataLayout(header: Text, subHeader: Text, overview: some View) -> some View {
             VStack(alignment: .leading, spacing: 4) {
                 subHeader
@@ -299,7 +299,7 @@ extension SeriesEpisodeContentGroup {
 
         private let cornerRadius: CGFloat = 20
 
-        @ContentBuilder
+        @ViewBuilder
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .padding(28)

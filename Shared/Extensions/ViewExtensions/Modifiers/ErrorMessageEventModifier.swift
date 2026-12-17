@@ -22,7 +22,7 @@ struct ErrorMessageEventModifier<Events: Publisher>: ViewModifier where Events.O
     let dismissAction: () -> Void
     let events: Events
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         content
             .onReceive(events) { event in

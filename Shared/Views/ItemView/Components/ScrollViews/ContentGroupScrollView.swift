@@ -44,7 +44,7 @@ extension ItemView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var background: some View {
             AlternateLayoutView {
                 Color.clear
@@ -75,7 +75,7 @@ extension ItemView {
             .animation(.linear(duration: 0.2), value: isHeaderFocused)
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private var scrollView: some View {
             ScrollView {
                 ContentGroupVStack(groups: groups)
@@ -84,7 +84,7 @@ extension ItemView {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         var body: some View {
             ZStack {
                 if viewLayout.isLarge, isEnhanced {

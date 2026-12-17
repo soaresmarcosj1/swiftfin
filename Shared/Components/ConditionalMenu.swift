@@ -17,7 +17,7 @@ struct ConditionalMenu<Label: View, MenuContent: View>: View {
     private let label: () -> Label
     private let menuContent: () -> MenuContent
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         if isMenu {
             Menu(
@@ -41,8 +41,8 @@ extension ConditionalMenu {
     init<V>(
         tracking data: V?,
         action: @escaping (V) -> Void,
-        @ContentBuilder menuContent: @escaping () -> MenuContent,
-        @ContentBuilder label: @escaping () -> Label
+        @ViewBuilder menuContent: @escaping () -> MenuContent,
+        @ViewBuilder label: @escaping () -> Label
     ) where V: Identifiable {
         self.action = {
             guard let data else { return }
@@ -57,8 +57,8 @@ extension ConditionalMenu {
     init(
         isMenu: Bool,
         action: @escaping () -> Void,
-        @ContentBuilder menuContent: @escaping () -> MenuContent,
-        @ContentBuilder label: @escaping () -> Label
+        @ViewBuilder menuContent: @escaping () -> MenuContent,
+        @ViewBuilder label: @escaping () -> Label
     ) {
         self.action = action
         self.isMenu = isMenu

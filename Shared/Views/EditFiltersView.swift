@@ -67,7 +67,7 @@ struct EditFiltersView: View {
         router.dismiss()
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         Form(systemImage: "line.3.horizontal.decrease") {
             Section {

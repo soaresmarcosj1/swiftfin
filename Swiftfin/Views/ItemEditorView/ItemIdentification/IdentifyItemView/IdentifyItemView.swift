@@ -27,7 +27,7 @@ struct IdentifyItemView: View {
         self._viewModel = StateObject(wrappedValue: IdentifyItemViewModel(item: item))
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var body: some View {
         List {
             ListTitleSection(
